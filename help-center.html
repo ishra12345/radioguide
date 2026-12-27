@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ishra — Premium Refurbished Car Stereos & Independent SiriusXM Guide</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070b1a',
+                            900: '#0b1026',
+                            850: '#101633',
+                            800: '#171f42',
+                            700: '#25305c',
+                        },
+                        brandBlue: {
+                            500: '#3b5bfd',
+                            600: '#2f4be0',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #ffffff;
+            color: #0b1026;
+        }
+        /* Subtle cool gradient matching the hero screenshot */
+        .hero-gradient {
+            background: linear-gradient(135deg, #f8faff 0%, #f1f4ff 48%, #e9eeff 100%);
+        }
+        /* Hide scrollbar on clean horizontal containers if needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Smooth FAQ accordion transition */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] .faq-arrow {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brandBlue-500 selection:text-white">
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+                    <span class="w-8 h-8 rounded-lg bg-navy-900 text-white font-bold text-xs flex items-center justify-center tracking-tight shadow-sm group-hover:bg-navy-800 transition-colors">
+                        IS
+                    </span>
+                    <span class="font-bold text-lg text-navy-900 tracking-tight">Ishra</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-6 text-[13.5px] font-medium text-slate-600">
+                    <a href="plans.html" class="hover:text-navy-900 transition-colors">Plans</a>
+                    <a href="channles.html" class="hover:text-navy-900 transition-colors">Channels</a>
+                    <a href="how-it-work.html" class="hover:text-navy-900 transition-colors">How It Works</a>
+                    <a href="help-center.html" class="hover:text-navy-900 transition-colors">Help Center</a>
+                    <a href="guides.html" class="hover:text-navy-900 transition-colors">Guides</a>
+                    <a href="shop.html" class="hover:text-navy-900 transition-colors">Shop</a>
+                    <a href="account.html" class="hover:text-navy-900 transition-colors">Account</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-3">
+                    <button id="cartToggleBtn" type="button" class="inline-flex items-center gap-2 text-[13.5px] font-semibold text-navy-900 hover:text-brandBlue-600 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
+                        <span>Cart</span>
+                        <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold text-white bg-brandBlue-500 rounded-full">0</span>
+                    </button>
+                    <a href="contact.html" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-[13.5px] font-semibold text-white bg-navy-900 hover:bg-navy-800 rounded-lg transition-colors shadow-sm">
+                        Contact
+                    </a>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2">
+            <a href="plans.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Plans</a>
+            <a href="channels.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Channels</a>
+            <a href="how-it-works.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">How It Works</a>
+            <a href="help-center.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Help Center</a>
+            <a href="guides.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Guides</a>
+            <a href="shop.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Shop</a>
+            <a href="account.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Account</a>
+            <a href="contact.html" class="mobile-nav-link block px-3 py-2.5 mt-2 text-center rounded-lg text-sm font-semibold text-white bg-navy-900">Contact</a>
+        </div>
+
+        <!-- Independent Third-Party Disclaimer Bar -->
+        <div class="bg-slate-50/90 border-t border-slate-200/80 py-2 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto text-[12px] text-slate-600 leading-relaxed">
+                <strong class="text-navy-900 font-semibold">Independent third-party resource.</strong>
+                We are not SiriusXM and are not affiliated with, sponsored by, or endorsed by Sirius XM Radio Inc.
+                <a href="disclaimer.html" class="underline decoration-slate-400 hover:text-navy-900 ml-1 font-medium">Learn more</a>
+            </div>
+        </div>
+    </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Help Center — Ishra</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060C1E',
+                            900: '#0B132B',
+                            850: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        brandBlue: {
+                            500: '#2563EB',
+                            600: '#1D4ED8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #FFFFFF;
+            color: #0F172A;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 48%, #EFF6FF 100%);
+        }
+        /* Smooth FAQ accordion animation */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.28s ease, opacity 0.28s ease;
+            opacity: 0;
+        }
+        .faq-item[data-open="true"] .faq-answer {
+            max-height: 380px;
+            opacity: 1;
+        }
+        .faq-item[data-open="true"] .faq-chevron {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brandBlue-500 selection:text-white">
+
+    <!-- ==================== EMBEDDABLE CONTENT (NO HEADER / NO FOOTER) ==================== -->
+    <main class="w-full">
+
+        <!-- 1. COMPACT HELP CENTER HERO -->
+        <section class="hero-gradient border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="max-w-3xl mx-auto text-center">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[11px] font-bold tracking-[0.14em] uppercase text-brandBlue-500 mb-4">
+                        HELP CENTER
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-navy-950 leading-[1.08] tracking-tight mb-4">
+                        How can we help you today?
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto mb-8">
+                        Search answers about SiriusXM setup, missing channels, account management, and ordering refurbished car stereos from Ishra.
+                    </p>
+
+                    <!-- Live Interactive Search Bar -->
+                    <div class="relative max-w-xl mx-auto">
+                        <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+                        </svg>
+                        <input
+                            id="helpSearchInput"
+                            type="text"
+                            placeholder="Search topics, missing channels, fitment, or FAQs..."
+                            aria-label="Search Help Center"
+                            class="w-full pl-12 pr-20 py-3.5 rounded-2xl border border-slate-200 bg-white text-sm text-navy-900 placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-brandBlue-500 focus:border-brandBlue-500 transition-all"
+                        />
+                        <button
+                            id="clearSearchBtn"
+                            type="button"
+                            class="hidden absolute right-3 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-600 transition-colors"
+                        >
+                            Clear
+                        </button>
+                    </div>
+                    <p id="liveResultCounter" class="mt-3 text-xs font-medium text-slate-500">
+                        Showing all 6 topics &amp; 10 FAQs
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. QUICK HELP CATEGORIES (6-CARD RESPONSIVE GRID) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="mb-8">
+                <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-brandBlue-500 mb-1.5">
+                    BROWSE BY TOPIC
+                </p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight">
+                    Quick help categories
+                </h2>
+            </div>
+
+            <div id="categoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Card 1 -->
+                <button
+                    type="button"
+                    data-faq-target="Setup & Signal"
+                    class="topic-card text-left rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-brandBlue-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all group"
+                >
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-brandBlue-500 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 1 1-20 0 10 10 0 0 1 20 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-navy-950 group-hover:text-brandBlue-500 transition-colors mb-1.5">
+                        Getting Started &amp; Setup
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Activating radios, app login, pairing Bluetooth
+                    </p>
+                </button>
+
+                <!-- Card 2 -->
+                <button
+                    type="button"
+                    data-faq-target="Setup & Signal"
+                    class="topic-card text-left rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-brandBlue-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all group"
+                >
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-brandBlue-500 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 0 1 7.778 0M12 20h.01M5.07 13.363a9.5 9.5 0 0 1 13.86 0M2 10.323a13.5 13.5 0 0 1 20 0"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-navy-950 group-hover:text-brandBlue-500 transition-colors mb-1.5">
+                        Missing Channels &amp; Signal
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Refresh signal, tuner updates, sky view troubleshooting
+                    </p>
+                </button>
+
+                <!-- Card 3 -->
+                <button
+                    type="button"
+                    data-faq-target="Plans & Billing"
+                    class="topic-card text-left rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-brandBlue-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all group"
+                >
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-brandBlue-500 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-navy-950 group-hover:text-brandBlue-500 transition-colors mb-1.5">
+                        Plans &amp; Billing Info
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Understanding subscription options &amp; official billing
+                    </p>
+                </button>
+
+                <!-- Card 4 -->
+                <button
+                    type="button"
+                    data-faq-target="Orders & Checkout"
+                    class="topic-card text-left rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-brandBlue-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all group"
+                >
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-brandBlue-500 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-navy-950 group-hover:text-brandBlue-500 transition-colors mb-1.5">
+                        Orders &amp; Shipping
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Processing times, tracking, delivery inspection
+                    </p>
+                </button>
+
+                <!-- Card 5 -->
+                <button
+                    type="button"
+                    data-faq-target="Compatibility & Warranty"
+                    class="topic-card text-left rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-brandBlue-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all group"
+                >
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-brandBlue-500 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-navy-950 group-hover:text-brandBlue-500 transition-colors mb-1.5">
+                        Hardware Compatibility
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Dash fitment, SiriusXM-ready tuners, wiring harnesses
+                    </p>
+                </button>
+
+                <!-- Card 6 -->
+                <button
+                    type="button"
+                    data-faq-target="Compatibility & Warranty"
+                    class="topic-card text-left rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-brandBlue-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all group"
+                >
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-brandBlue-500 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-navy-950 group-hover:text-brandBlue-500 transition-colors mb-1.5">
+                        Returns &amp; Warranty
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Grade A refurbished standards, replacement support
+                    </p>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. OFFICIAL SIRIUSXM VS. ISHRA STORE SUPPORT (2-COLUMN SPLIT CARD) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Left Card (Dark Navy): Official SiriusXM Account Help -->
+                <div class="rounded-2xl bg-navy-900 text-white p-7 sm:p-9 shadow-lg border border-navy-800 flex flex-col justify-between">
+                    <div>
+                        <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-400 mb-2">
+                            OFFICIAL ACCOUNT SUPPORT
+                        </p>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
+                            Official SiriusXM Account Help
+                        </h2>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                            Ishra is an independent third-party resource. We cannot access your SiriusXM account, modify subscriptions, or process subscription payments. For billing or activation help, contact SiriusXM directly.
+                        </p>
+                    </div>
+
+                    <div class="rounded-xl bg-navy-850/90 border border-slate-700/80 p-5 space-y-3">
+                        <p class="text-xs font-medium text-slate-400">Official SiriusXM Listener Care</p>
+                        <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                            1-800-689-6881
+                        </p>
+                        <p class="text-xs text-slate-400">
+                            Mon–Sun, 8 am–8 pm ET
+                        </p>
+                        <a
+                            href="https://www.siriusxm.com/contact-us"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="mt-2 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-brandBlue-500 hover:bg-brandBlue-600 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
+                        >
+                            Official Contact Us &nearr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Card (White with border): Ishra Refurbished Store Support -->
+                <div class="rounded-2xl bg-white border border-slate-200 p-7 sm:p-9 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-brandBlue-500 mb-2">
+                            STORE &amp; HARDWARE HELP
+                        </p>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight mb-3">
+                            Ishra Refurbished Store Support
+                        </h2>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Have questions about our refurbished car stereos, order status, vehicle fitment, or checkout assistance? Reach out to our dedicated store team directly.
+                        </p>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 space-y-3">
+                        <p class="text-xs font-medium text-slate-500">Store Support Email</p>
+                        <p class="text-lg sm:text-xl font-bold text-navy-950 break-all">
+                            ishraxmservice@gmail.com
+                        </p>
+                        <button
+                            id="toggleInquiryBtn"
+                            type="button"
+                            class="mt-1 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
+                        >
+                            Contact Store Support
+                        </button>
+
+                        <!-- Expandable Inline Inquiry Form -->
+                        <form id="storeInquiryForm" class="hidden pt-4 mt-4 border-t border-slate-200 space-y-3">
+                            <div>
+                                <label for="inqName" class="block text-[11px] font-semibold text-navy-900 mb-1">Your Name</label>
+                                <input id="inqName" type="text" required placeholder="Full name" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-brandBlue-500" />
+                            </div>
+                            <div>
+                                <label for="inqEmail" class="block text-[11px] font-semibold text-navy-900 mb-1">Email Address</label>
+                                <input id="inqEmail" type="email" required placeholder="you@example.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-brandBlue-500" />
+                            </div>
+                            <div>
+                                <label for="inqMessage" class="block text-[11px] font-semibold text-navy-900 mb-1">How can we help?</label>
+                                <textarea id="inqMessage" rows="3" required placeholder="Order number, stereo model, or fitment question..." class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-brandBlue-500"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 rounded-lg bg-brandBlue-500 hover:bg-brandBlue-600 text-white text-xs font-semibold transition-colors">
+                                Send Message
+                            </button>
+                        </form>
+
+                        <!-- Inquiry Success Message -->
+                        <div id="inquirySuccess" class="hidden pt-3 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
+                            Thank you! Your inquiry has been noted. Our store support team typically replies via <strong>ishraxmservice@gmail.com</strong> within 1 business day.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SEARCHABLE & FILTERABLE HELP CENTER FAQ ACCORDION -->
+        <section id="faqSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+                <div>
+                    <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-brandBlue-500 mb-1.5">
+                        FREQUENTLY ASKED QUESTIONS
+                    </p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight">
+                        Answers to common questions
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="faqFilterPills" class="flex flex-wrap items-center gap-2 mb-6" role="tablist" aria-label="Filter FAQ by category">
+                <button type="button" data-category="All" class="faq-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-navy-900 text-white shadow-xs">
+                    All
+                </button>
+                <button type="button" data-category="Setup & Signal" class="faq-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-navy-900">
+                    Setup &amp; Signal
+                </button>
+                <button type="button" data-category="Plans & Billing" class="faq-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-navy-900">
+                    Plans &amp; Billing
+                </button>
+                <button type="button" data-category="Orders & Checkout" class="faq-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-navy-900">
+                    Orders &amp; Checkout
+                </button>
+                <button type="button" data-category="Compatibility & Warranty" class="faq-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-navy-900">
+                    Compatibility &amp; Warranty
+                </button>
+            </div>
+
+            <!-- FAQ Accordion Container -->
+            <div id="faqList" class="divide-y divide-slate-200 border-t border-b border-slate-200 bg-white">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="faqEmptyState" class="hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center mt-4">
+                <h3 class="text-base font-bold text-navy-950 mb-1">No matching questions found</h3>
+                <p class="text-sm text-slate-600 mb-4">Try a different keyword or reset the category filter to browse all answers.</p>
+                <button type="button" onclick="resetHelpFilters()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition-colors">
+                    Show all FAQs
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. QUICK TROUBLESHOOTING CHECKLIST BANNER -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-7 sm:p-9">
+                <div class="mb-7">
+                    <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-brandBlue-500 mb-1.5">
+                        QUICK TROUBLESHOOTING CHECKLIST
+                    </p>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy-950 tracking-tight">
+                        Before contacting support, try these 3 quick steps
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="rounded-xl bg-white border border-slate-200 p-5">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-900 text-white text-xs font-bold mb-3">1</span>
+                        <h3 class="text-sm font-bold text-navy-950 mb-1">Verify Clear Sky View</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Move your vehicle away from garages, tall buildings, or dense tree cover so the satellite antenna has an unobstructed view of the sky.
+                        </p>
+                    </div>
+
+                    <div class="rounded-xl bg-white border border-slate-200 p-5">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-900 text-white text-xs font-bold mb-3">2</span>
+                        <h3 class="text-sm font-bold text-navy-950 mb-1">Refresh Signal Online</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Keep your radio powered on and tuned to channel 0 or 1, then request a free signal refresh through SiriusXM’s official refresh page.
+                        </p>
+                    </div>
+
+                    <div class="rounded-xl bg-white border border-slate-200 p-5">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-900 text-white text-xs font-bold mb-3">3</span>
+                        <h3 class="text-sm font-bold text-navy-950 mb-1">Check Tuner Firmware</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Ensure your receiver and connected satellite tuner module have up-to-date firmware and firmly seated wiring harness connections.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== SELF-CONTAINED JAVASCRIPT ==================== -->
+    <script>
+        const faqs = [
+            {
+                category: 'Plans & Billing',
+                question: 'Is Ishra the official SiriusXM website?',
+                answer: 'No. Ishra is an independent third-party informational resource and refurbished automotive audio storefront. We are not affiliated with, sponsored by, or endorsed by Sirius XM Holdings Inc. or SiriusXM.'
+            },
+            {
+                category: 'Setup & Signal',
+                question: 'Why might a channel be missing from my radio?',
+                answer: 'Channel availability depends on your active subscription tier, your vehicle radio hardware capabilities, and periodic lineup updates. Refreshing your radio signal or checking the official SiriusXM channel guide is the fastest way to confirm availability.'
+            },
+            {
+                category: 'Setup & Signal',
+                question: 'How do I refresh my SiriusXM radio signal?',
+                answer: 'Park your vehicle with a clear view of the sky, turn your radio on, and tune to channel 0 or 1. Visit the official SiriusXM signal refresh page, enter your Radio ID (or VIN), and wait up to 15 minutes for channels to update.'
+            },
+            {
+                category: 'Plans & Billing',
+                question: 'Where can I check current official SiriusXM prices?',
+                answer: 'Subscription pricing, taxes, fees, and promotional offers change frequently. Always verify current pricing and plan eligibility directly on SiriusXM.com before purchasing or modifying a subscription.'
+            },
+            {
+                category: 'Plans & Billing',
+                question: 'Can Ishra cancel or change my SiriusXM subscription?',
+                answer: 'No. We cannot access your account, modify plans, or process subscription payments. To cancel or change your subscription, sign in to SiriusXM.com or call official SiriusXM Listener Care at 1-800-689-6881 (Mon–Sun, 8 am–8 pm ET).'
+            },
+            {
+                category: 'Orders & Checkout',
+                question: 'How does Cash on Delivery (COD) work for refurbished devices?',
+                answer: 'Add your chosen refurbished car stereo to the cart, enter your name, phone number, and shipping address at checkout, and select Cash on Delivery (COD). You will pay in cash when the courier delivers the parcel to your address.'
+            },
+            {
+                category: 'Compatibility & Warranty',
+                question: 'What does "Grade A Refurbished" mean?',
+                answer: 'Grade A Refurbished units have been professionally inspected, tested for full functional performance (screen, touch, Bluetooth, audio outputs), and cleaned. They may show minimal to no visible signs of prior handling.'
+            },
+            {
+                category: 'Compatibility & Warranty',
+                question: 'Do refurbished car stereos come with installation accessories?',
+                answer: 'Included accessories vary by model and are listed on each individual product page. Vehicle-specific dash kits, wiring harnesses, steering-wheel adapters, or separate SiriusXM satellite tuner modules are typically sold separately unless noted.'
+            },
+            {
+                category: 'Compatibility & Warranty',
+                question: 'How do I check if a stereo fits my vehicle?',
+                answer: 'Check your dashboard opening size (Single-DIN, Double-DIN, or floating display clearance) and confirm any required harness adapters for your car’s make, model, and year. If you are unsure, email us at ishraxmservice@gmail.com before ordering.'
+            },
+            {
+                category: 'Compatibility & Warranty',
+                question: 'What is your return policy on refurbished devices?',
+                answer: 'If a refurbished unit arrives damaged or defective, please inspect the outer parcel on delivery and contact us at ishraxmservice@gmail.com with your order details so our team can assist with troubleshooting, replacement, or return instructions.'
+            }
+        ];
+
+        let activeFaqCategory = 'All';
+        let searchQuery = '';
+
+        const searchInput = document.getElementById('helpSearchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const liveCounter = document.getElementById('liveResultCounter');
+        const topicCards = document.querySelectorAll('.topic-card');
+        const faqListEl = document.getElementById('faqList');
+        const faqEmptyEl = document.getElementById('faqEmptyState');
+        const faqPills = document.querySelectorAll('.faq-pill');
+
+        function updatePillStyles() {
+            faqPills.forEach(pill => {
+                const isActive = pill.getAttribute('data-category') === activeFaqCategory;
+                pill.className = isActive
+                    ? 'faq-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-navy-900 text-white shadow-xs'
+                    : 'faq-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-navy-900';
+            });
+        }
+
+        function renderAll() {
+            const q = searchQuery.trim().toLowerCase();
+            clearSearchBtn.classList.toggle('hidden', q.length === 0);
+
+            // Filter topic cards visually when searching
+            let visibleTopics = 0;
+            topicCards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                const matches = !q || text.includes(q);
+                card.classList.toggle('hidden', !matches);
+                if (matches) visibleTopics++;
+            });
+
+            // Filter FAQs by category AND search query
+            const filteredFaqs = faqs.filter(item => {
+                const matchesCat = activeFaqCategory === 'All' || item.category === activeFaqCategory;
+                const matchesQ = !q ||
+                    item.question.toLowerCase().includes(q) ||
+                    item.answer.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q);
+                return matchesCat && matchesQ;
+            });
+
+            liveCounter.textContent = `Showing ${visibleTopics} topic${visibleTopics === 1 ? '' : 's'} & ${filteredFaqs.length} FAQ${filteredFaqs.length === 1 ? '' : 's'}`;
+
+            if (filteredFaqs.length === 0) {
+                faqListEl.classList.add('hidden');
+                faqEmptyEl.classList.remove('hidden');
+                return;
+            }
+
+            faqListEl.classList.remove('hidden');
+            faqEmptyEl.classList.add('hidden');
+
+            faqListEl.innerHTML = filteredFaqs.map((item, idx) => `
+                <div class="faq-item py-5" data-open="false">
+                    <button
+                        type="button"
+                        class="faq-trigger w-full flex items-start justify-between gap-4 text-left group"
+                        aria-expanded="false"
+                    >
+                        <div class="space-y-1 pr-2">
+                            <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-brandBlue-500">
+                                ${item.category}
+                            </span>
+                            <h3 class="text-[15px] sm:text-base font-semibold text-navy-950 group-hover:text-brandBlue-600 transition-colors">
+                                ${item.question}
+                            </h3>
+                        </div>
+                        <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 mt-1 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="pt-3 text-sm text-slate-600 leading-relaxed max-w-3xl">
+                            ${item.answer}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Wire up accordion click toggles
+            const items = faqListEl.querySelectorAll('.faq-item');
+            items.forEach(item => {
+                const trigger = item.querySelector('.faq-trigger');
+                trigger.addEventListener('click', () => {
+                    const isOpen = item.getAttribute('data-open') === 'true';
+                    items.forEach(other => {
+                        other.setAttribute('data-open', 'false');
+                        other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+                    });
+                    item.setAttribute('data-open', isOpen ? 'false' : 'true');
+                    trigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+                });
+            });
+        }
+
+        function setFaqCategory(category, shouldScroll = false) {
+            activeFaqCategory = category;
+            updatePillStyles();
+            renderAll();
+            if (shouldScroll) {
+                document.getElementById('faqSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function resetHelpFilters() {
+            activeFaqCategory = 'All';
+            searchQuery = '';
+            searchInput.value = '';
+            updatePillStyles();
+            renderAll();
+        }
+
+        // Event Listeners
+        searchInput.addEventListener('input', e => {
+            searchQuery = e.target.value;
+            renderAll();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchQuery = '';
+            searchInput.value = '';
+            renderAll();
+            searchInput.focus();
+        });
+
+        faqPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                setFaqCategory(pill.getAttribute('data-category'));
+            });
+        });
+
+        topicCards.forEach(card => {
+            card.addEventListener('click', () => {
+                setFaqCategory(card.getAttribute('data-faq-target'), true);
+            });
+        });
+
+        // Store Support inline inquiry form toggle
+        const toggleInquiryBtn = document.getElementById('toggleInquiryBtn');
+        const storeInquiryForm = document.getElementById('storeInquiryForm');
+        const inquirySuccess = document.getElementById('inquirySuccess');
+
+        toggleInquiryBtn.addEventListener('click', () => {
+            const isHidden = storeInquiryForm.classList.contains('hidden');
+            storeInquiryForm.classList.toggle('hidden');
+            inquirySuccess.classList.add('hidden');
+            toggleInquiryBtn.textContent = isHidden ? 'Hide Form' : 'Contact Store Support';
+        });
+
+        storeInquiryForm.addEventListener('submit', e => {
+            e.preventDefault();
+            storeInquiryForm.classList.add('hidden');
+            inquirySuccess.classList.remove('hidden');
+            toggleInquiryBtn.textContent = 'Send Another Message';
+            storeInquiryForm.reset();
+        });
+
+        // Initial render
+        renderAll();
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+    
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="footer-contact" class="bg-navy-950 text-slate-300 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
+                <!-- Brand Column -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-navy-800 border border-slate-700 text-white font-bold text-xs flex items-center justify-center">
+                            IS
+                        </span>
+                        <span class="font-bold text-lg text-white tracking-tight">Ishra</span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+                        Independent informational resource about SiriusXM and satellite radio. We also sell premium refurbished car stereos with Cash on Delivery.
+                    </p>
+                    <div class="text-xs space-y-1.5 pt-1 text-slate-400">
+                        <p><strong class="text-slate-200">Phone:</strong> 1-800-689-6881</p>
+                        <p><strong class="text-slate-200">Email:</strong> ishraxmservice@gmail.com</p>
+                        <p><strong class="text-slate-200">Address:</strong> H No 32/318, Block 32, Chilla Saroda Khadar, East Delhi, Delhi-910011</p>
+                    </div>
+                </div>
+
+                <!-- Explore -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-sm font-semibold text-white mb-4">Explore</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="plans.html" class="hover:text-white transition-colors">Plans</a></li>
+                        <li><a href="channels.html" class="hover:text-white transition-colors">Channels</a></li>
+                        <li><a href="how-it-works.html" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="help-center.html" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="shop.html" class="hover:text-white transition-colors">Shop</a></li>
+                    </ul>
+                </div>
+
+                <!-- Information -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-sm font-semibold text-white mb-4">Information</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="how-it-work.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="guides.html" class="hover:text-white transition-colors">Guides</a></li>
+                        <li><a href="blog.html " class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="account.html" class="hover:text-white transition-colors">Account</a></li>
+                        <li><button type="button" onclick="openCart()" class="hover:text-white transition-colors">Shopping Cart</button></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-sm font-semibold text-white mb-4">Legal</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="privacy-policy.html" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="term-condition.html" class="hover:text-white transition-colors">Terms &amp; Conditions</a></li>
+                        <li><a href="disclaimer.html" class="hover:text-white transition-colors">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Disclaimer Box -->
+            <div id="disclaimer-box" class="rounded-xl border border-slate-800 bg-navy-900/60 p-5 mb-8">
+                <p class="text-[11px] font-bold tracking-[0.1em] uppercase text-slate-200 mb-2">
+                    THIRD-PARTY NON-AFFILIATION DISCLAIMER
+                </p>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Ishra is an independent informational resource and refurbished automotive audio retailer. We are not affiliated with, endorsed by, sponsored by, or associated with Sirius XM Holdings Inc., SiriusXM, or any of their subsidiaries. All trademarks, service marks, logos, and brand names—including “SiriusXM”—are the property of their respective owners and are used on this website strictly for nominative, identification, and informational purposes only.
+                </p>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-800/80 text-xs text-slate-500">
+                <p>&copy; 2026 Ishra &bull; Independent third-party website</p>
+                <a href="https://www.siriusxm.com" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-300 transition-colors">
+                    Official SiriusXM website &nearr;
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SLIDE-OVER SHOPPING CART DRAWER ==================== -->
+    <div id="cartOverlay" class="fixed inset-0 bg-navy-950/50 backdrop-blur-xs z-50 hidden transition-opacity" onclick="closeCart()"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+            <div>
+                <h3 class="text-lg font-bold text-navy-900">Your Cart</h3>
+                <p class="text-xs text-slate-500">Cash on Delivery available on all orders</p>
+            </div>
+            <button type="button" onclick="closeCart()" aria-label="Close Cart" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-navy-900">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+            <!-- Populated by JS -->
+        </div>
+
+        <div class="border-t border-slate-200 p-6 bg-slate-50 space-y-4">
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-600 font-medium">Subtotal</span>
+                <span id="cartSubtotal" class="text-xl font-extrabold text-navy-900">$0.00</span>
+            </div>
+            <button id="proceedCodBtn" type="button" onclick="openCheckoutModal()" class="w-full py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                Proceed to COD Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== PRODUCT DETAILS MODAL ==================== -->
+    <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/60 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+                <span id="detailsBrand" class="text-xs font-bold uppercase tracking-wider text-brandBlue-600">BRAND</span>
+                <button type="button" onclick="closeDetailsModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div id="detailsVisual" class="rounded-xl overflow-hidden bg-slate-900"></div>
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <h3 id="detailsTitle" class="text-2xl font-extrabold text-navy-900">Product Title</h3>
+                        <span id="detailsGrade" class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-navy-900 text-white text-[11px] font-semibold">Grade A Refurbished</span>
+                    </div>
+                    <p id="detailsPrice" class="text-2xl font-extrabold text-navy-900">$0.00</p>
+                </div>
+                <p id="detailsDesc" class="text-sm text-slate-600 leading-relaxed"></p>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600 space-y-1">
+                    <p><strong class="text-navy-900">Condition:</strong> Tested &amp; verified refurbished unit.</p>
+                    <p><strong class="text-navy-900">Payment:</strong> Convenient Cash on Delivery (COD).</p>
+                    <p><strong class="text-navy-900">Compatibility:</strong> Review your vehicle dash opening &amp; wiring harness before installation.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <button id="detailsAddBtn" type="button" class="py-2.5 px-4 rounded-xl border border-slate-300 text-navy-900 font-semibold text-sm hover:bg-slate-50 transition-colors">
+                        Add to Cart
+                    </button>
+                    <button id="detailsBuyBtn" type="button" class="py-2.5 px-4 rounded-xl bg-navy-900 text-white font-semibold text-sm hover:bg-navy-800 transition-colors">
+                        Buy Now (COD)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== COD CHECKOUT MODAL ==================== -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/60 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+                <div>
+                    <h3 class="text-lg font-bold text-navy-900">Cash on Delivery Checkout</h3>
+                    <p class="text-xs text-slate-500">Pay in cash when your refurbished stereo arrives</p>
+                </div>
+                <button type="button" onclick="closeCheckoutModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="codForm" onsubmit="submitCodOrder(event)" class="p-6 space-y-4">
+                <div id="checkoutSummary" class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-700 space-y-1"></div>
+
+                <div>
+                    <label for="custName" class="block text-xs font-semibold text-navy-900 mb-1">Full Name</label>
+                    <input id="custName" type="text" required placeholder="e.g. Rohan Sharma" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue-500" />
+                </div>
+
+                <div>
+                    <label for="custPhone" class="block text-xs font-semibold text-navy-900 mb-1">Phone Number</label>
+                    <input id="custPhone" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue-500" />
+                </div>
+
+                <div>
+                    <label for="custAddress" class="block text-xs font-semibold text-navy-900 mb-1">Delivery Address</label>
+                    <textarea id="custAddress" rows="3" required placeholder="House/Flat No, Street, City, PIN Code" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue-500"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition-colors shadow-sm">
+                    Place Cash on Delivery Order
+                </button>
+            </form>
+
+            <!-- Confirmation State -->
+            <div id="codSuccess" class="hidden p-8 text-center space-y-4">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <h4 class="text-xl font-extrabold text-navy-900">Order Confirmed!</h4>
+                <p id="codSuccessMsg" class="text-sm text-slate-600 leading-relaxed"></p>
+                <button type="button" onclick="closeCheckoutModal()" class="px-6 py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800">
+                    Continue Browsing
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden bg-navy-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl border border-slate-700"></div>
+
+    <!-- ==================== APPLICATION SCRIPT ==================== -->
+    <script>
+        // Product catalog matching screenshots with real photographic URLs
+        const products = [
+            {
+                id: 'alpine-ilx-f509',
+                brand: 'ALPINE',
+                name: 'Alpine iLX-F509',
+                grade: 'Grade A Refurbished',
+                price: 699.00,
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgqfPv1TaLiqqeufoua2e3XtZZPaB8lTrHHT-mIOKIsA&s=10',
+                description: 'Refurbished Alpine Halo9 digital multimedia receiver with a 9-inch HD floating display, wireless Apple CarPlay and Android Auto, Bluetooth hands-free and SiriusXM-ready connectivity.',
+                fallbackBg: 'from-slate-900 via-slate-800 to-cyan-950'
+            },
+            {
+                id: 'alpine-ilx-f511',
+                brand: 'ALPINE',
+                name: 'Alpine iLX-F511',
+                grade: 'Grade A Refurbished',
+                price: 799.00,
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNvrzsTpGaQRDWW8xhbD0GYdil0GWTR_E2PTKx8uJgtA&s=10',
+                description: 'Refurbished Alpine Halo11 multimedia receiver with an adjustable 11-inch HD floating display, wireless smartphone integration, Bluetooth and advanced audio tuning.',
+                fallbackBg: 'from-slate-900 via-indigo-950 to-slate-900'
+            },
+            {
+                id: 'alpine-ilx-507',
+                brand: 'ALPINE',
+                name: 'Alpine iLX-507',
+                grade: 'Grade A Refurbished',
+                price: 499.00,
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpTfGl2PTbNHqUlhtQSV4HAubx8tL-4nxcjb3u7XWWyQ&s=10',
+                description: 'Refurbished Alpine iLX-507 7-inch digital multimedia receiver with HD display, Hi-Res audio, wired and wireless Apple CarPlay, Android Auto and flexible camera connectivity.',
+                fallbackBg: 'from-neutral-900 via-amber-950/60 to-slate-900'
+            },
+            {
+                id: 'alpine-ilx-w650',
+                brand: 'ALPINE',
+                name: 'Alpine iLX-W650',
+                grade: 'Grade A- Refurbished',
+                price: 349.00,
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMHLyvWp_MUEngCcern0kV7dHsCQhNhPJOZKCEs2X4Ig&s=10',
+                description: 'Refurbished Alpine iLX-W650 shallow-chassis multimedia receiver designed for easy installation, with Apple CarPlay, Android Auto, Bluetooth and rear camera support.',
+                fallbackBg: 'from-slate-950 via-blue-950 to-slate-900'
+            },
+            {
+                id: 'pioneer-dmh-w4660nex',
+                brand: 'PIONEER',
+                name: 'Pioneer DMH-W4660NEX',
+                grade: 'Grade A Refurbished',
+                price: 549.00,
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKPFe8soc8iEZ5kRBQI9ZPd0d-2elOqO-f6t7Z2S0AgA&s=10',
+                description: 'Refurbished Pioneer NEX 6.8-inch capacitive touchscreen receiver with Alexa built-in, wireless Apple CarPlay and Android Auto, Bluetooth and SiriusXM-ready tuner support.',
+                fallbackBg: 'from-slate-900 via-sky-950 to-indigo-950'
+            },
+            {
+                id: 'kenwood-dmx958xr',
+                brand: 'KENWOOD',
+                name: 'Kenwood DMX958XR',
+                grade: 'Grade A Refurbished',
+                price: 649.00,
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBmyDaWbg9xhONWtQ6cMQOlx5tCu5vX-WxqK89_IpW_A&s=10',
+                description: 'Refurbished Kenwood Excelon Reference 6.8-inch HD receiver featuring Hi-Res wireless audio, up to 4 camera inputs, wireless CarPlay/Android Auto and SiriusXM-ready support.',
+                fallbackBg: 'from-zinc-950 via-slate-900 to-blue-950'
+            }
+        ];
+
+        // Cart state: [{ id, qty }]
+        let cart = [];
+
+        // Build crisp real-photo card header with fallback onerror handling
+        function buildStereoVisual(product, compact = false) {
+            const fallbackUrl = `https://placehold.co/900x540/0b1026/ffffff?text=${encodeURIComponent(product.name)}`;
+            return `
+                <div class="relative w-full ${compact ? 'h-48' : 'h-52'} bg-slate-100 overflow-hidden group">
+                    <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-navy-950/90 text-white text-[11px] font-semibold border border-white/15 shadow-sm backdrop-blur-xs">
+                        ${product.grade}
+                    </span>
+                    <img
+                        src="${product.image}"
+                        alt="${product.name} refurbished car stereo"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                        class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+                </div>
+            `;
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = products.map(p => `
+                <article class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col">
+                    ${buildStereoVisual(p)}
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-[11px] font-bold tracking-[0.1em] uppercase text-brandBlue-600 mb-1">${p.brand}</p>
+                            <h3 class="text-lg font-bold text-navy-900 mb-2">${p.name}</h3>
+                            <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-5">${p.description}</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-navy-900">$${p.price.toFixed(2)}</p>
+                            <p class="text-[11px] text-slate-500 mb-4">Refurbished &bull; Cash on Delivery</p>
+                            <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+                                <button type="button" onclick="openDetailsModal('${p.id}')" class="py-2 px-3 rounded-lg border border-slate-200 text-xs font-semibold text-navy-900 hover:bg-slate-50 transition-colors">
+                                    View Details
+                                </button>
+                                <button type="button" onclick="addToCart('${p.id}')" class="py-2 px-3 rounded-lg bg-navy-900 text-xs font-semibold text-white hover:bg-navy-800 transition-colors">
+                                    Add to Cart
+                                </button>
+                            </div>
+                            <button type="button" onclick="buyNow('${p.id}')" class="w-full py-2 px-3 rounded-lg border border-slate-200 text-xs font-semibold text-navy-900 hover:bg-slate-50 transition-colors">
+                                Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2400);
+        }
+
+        function getCartTotal() {
+            return cart.reduce((sum, item) => {
+                const p = products.find(x => x.id === item.id);
+                return sum + (p ? p.price * item.qty : 0);
+            }, 0);
+        }
+
+        function getCartCount() {
+            return cart.reduce((sum, item) => sum + item.qty, 0);
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cartBadge');
+            const container = document.getElementById('cartItemsContainer');
+            const subtotal = document.getElementById('cartSubtotal');
+            const checkoutBtn = document.getElementById('proceedCodBtn');
+
+            badge.textContent = getCartCount();
+            subtotal.textContent = '$' + getCartTotal().toFixed(2);
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14 space-y-2">
+                        <p class="text-sm font-semibold text-navy-900">Your cart is empty</p>
+                        <p class="text-xs text-slate-500">Add a refurbished car stereo to place a COD order.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => {
+                const p = products.find(x => x.id === item.id);
+                if (!p) return '';
+                const fallbackThumb = `https://placehold.co/160x120/0b1026/ffffff?text=${encodeURIComponent(p.brand)}`;
+                return `
+                    <div class="flex items-start gap-3 pb-4 border-b border-slate-100">
+                        <img
+                            src="${p.image}"
+                            alt="${p.name}"
+                            onerror="this.onerror=null; this.src='${fallbackThumb}';"
+                            class="w-16 h-12 rounded-lg object-cover bg-slate-100 border border-slate-200 shrink-0"
+                        />
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-bold text-navy-900 truncate">${p.name}</h4>
+                            <p class="text-xs text-slate-500">$${p.price.toFixed(2)} each</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button type="button" onclick="changeQty('${p.id}', -1)" class="w-6 h-6 rounded border border-slate-300 text-xs font-bold hover:bg-slate-100">-</button>
+                                <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
+                                <button type="button" onclick="changeQty('${p.id}', 1)" class="w-6 h-6 rounded border border-slate-300 text-xs font-bold hover:bg-slate-100">+</button>
+                                <button type="button" onclick="removeFromCart('${p.id}')" class="ml-auto text-[11px] font-medium text-rose-600 hover:underline">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addToCart(productId, openDrawer = false) {
+            const existing = cart.find(i => i.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: productId, qty: 1 });
+            }
+            updateCartUI();
+            const p = products.find(x => x.id === productId);
+            showToast(`Added ${p.name} to cart`);
+            if (openDrawer) openCart();
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        function buyNow(productId) {
+            const existing = cart.find(i => i.id === productId);
+            if (!existing) {
+                cart.push({ id: productId, qty: 1 });
+                updateCartUI();
+            }
+            openCheckoutModal();
+        }
+
+        function openCart() {
+            document.getElementById('cartOverlay').classList.remove('hidden');
+            document.getElementById('cartDrawer').classList.remove('translate-x-full');
+        }
+
+        function closeCart() {
+            document.getElementById('cartOverlay').classList.add('hidden');
+            document.getElementById('cartDrawer').classList.add('translate-x-full');
+        }
+
+        function openDetailsModal(productId) {
+            const p = products.find(x => x.id === productId);
+            if (!p) return;
+            document.getElementById('detailsBrand').textContent = p.brand;
+            document.getElementById('detailsTitle').textContent = p.name;
+            document.getElementById('detailsGrade').textContent = p.grade;
+            document.getElementById('detailsPrice').textContent = '$' + p.price.toFixed(2);
+            document.getElementById('detailsDesc').textContent = p.description;
+            document.getElementById('detailsVisual').innerHTML = buildStereoVisual(p, true);
+
+            document.getElementById('detailsAddBtn').onclick = () => {
+                addToCart(p.id);
+                closeDetailsModal();
+            };
+            document.getElementById('detailsBuyBtn').onclick = () => {
+                closeDetailsModal();
+                buyNow(p.id);
+            };
+
+            const modal = document.getElementById('detailsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailsModal() {
+            const modal = document.getElementById('detailsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openCheckoutModal() {
+            closeCart();
+            const summary = document.getElementById('checkoutSummary');
+            const lines = cart.map(item => {
+                const p = products.find(x => x.id === item.id);
+                return `<div class="flex justify-between"><span>${item.qty}&times; ${p.name}</span><span class="font-semibold">$${(p.price * item.qty).toFixed(2)}</span></div>`;
+            }).join('');
+            summary.innerHTML = lines + `<div class="flex justify-between pt-2 mt-2 border-t border-slate-200 font-bold text-navy-900"><span>Total (Cash on Delivery)</span><span>$${getCartTotal().toFixed(2)}</span></div>`;
+
+            document.getElementById('codForm').classList.remove('hidden');
+            document.getElementById('codSuccess').classList.add('hidden');
+
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitCodOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const total = getCartTotal().toFixed(2);
+            const orderId = 'ISH-' + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('codForm').classList.add('hidden');
+            document.getElementById('codSuccess').classList.remove('hidden');
+            document.getElementById('codSuccessMsg').textContent =
+                `Thank you, ${name}. Your Cash on Delivery order (${orderId}) for $${total} has been received. You will pay in cash upon delivery.`;
+
+            cart = [];
+            updateCartUI();
+            document.getElementById('codForm').reset();
+        }
+
+        function openQuickCodInfo() {
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+            showToast('Select any device below to order with Cash on Delivery');
+        }
+
+        function scrollToShopGrid() {
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Wire up header buttons
+        document.getElementById('cartToggleBtn').addEventListener('click', openCart);
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Initialize
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
