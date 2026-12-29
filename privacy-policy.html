@@ -138,426 +138,268 @@
 
 
 
-
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Privacy Policy — Ishra</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fonts: Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            950: '#070b18',
-                            900: '#0b1226',
-                            850: '#101a36',
-                            800: '#172347',
-                        },
-                        accent: {
-                            600: '#1d4ed8',
-                            500: '#2563eb',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | Ishra</title>
+    <!-- Google Fonts: Plus Jakarta Sans (700, 800) & Inter (400, 500, 600) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
     <style>
-        /* Scoped styling strictly inside .ishra-privacy-page for safe embedding */
-        .ishra-privacy-page {
-            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #f6f8fc;
-            color: #070b18;
+        /* Reset & Base Styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        .ishra-privacy-page h1,
-        .ishra-privacy-page h2,
-        .ishra-privacy-page h3 {
-            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-        }
-        .ishra-privacy-page .ishra-hero-surface {
-            background: linear-gradient(135deg, #ffffff 0%, #f6f8fc 58%, #eef3ff 100%);
-        }
-        .ishra-privacy-page .ishra-card {
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: #ffffff;
+            color: #334155;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Hero Section with Pale Blue/Lavender Radial Gradient Glow */
+        .hero-section {
+            width: 100%;
+            background:
+                radial-gradient(ellipse 65% 85% at 88% 20%, rgba(219, 226, 255, 0.85) 0%, rgba(235, 240, 255, 0.45) 40%, rgba(248, 250, 252, 0.1) 70%, rgba(255, 255, 255, 0) 100%),
+                linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        .hero-inner {
+            padding-top: 84px;
+            padding-bottom: 68px;
+        }
+
+        .eyebrow {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #2563eb;
+            margin-bottom: 16px;
+        }
+
+        .hero-title {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: #0b1221;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            margin-bottom: 18px;
+        }
+
+        .hero-meta {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: #475569;
+        }
+
+        /* Main Content Section */
+        .content-section {
+            width: 100%;
+            background-color: #ffffff;
+            padding-top: 48px;
+            padding-bottom: 84px;
+        }
+
+        /* Light Tinted Rounded Effective Date Box */
+        .policy-box {
+            background-color: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 20px;
+            border-radius: 14px;
+            padding: 28px 32px;
+            margin-bottom: 36px;
         }
-        .ishra-privacy-page .ishra-link {
-            color: #1d4ed8;
+
+        .policy-box h2 {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #0b1221;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 6px;
+        }
+
+        .policy-box p {
+            font-size: 0.95rem;
+            color: #475569;
+            margin: 0;
+        }
+
+        .policy-box p strong {
+            font-weight: 700;
+            color: #475569;
+        }
+
+        /* Single-Column Legal Text Blocks */
+        .legal-content {
+            max-width: 960px;
+        }
+
+        .legal-block h2 {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #0b1221;
+            line-height: 1.25;
+            letter-spacing: -0.025em;
+            margin-top: 36px;
+            margin-bottom: 12px;
+        }
+
+        .legal-block:first-child h2 {
+            margin-top: 0;
+        }
+
+        .legal-block p {
+            font-size: 1rem;
+            color: #334155;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .legal-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .legal-block strong {
             font-weight: 600;
+            color: #0b1221;
         }
-        .ishra-privacy-page .ishra-link:hover {
-            color: #1e40af;
-            text-decoration: underline;
-        }
-        .ishra-privacy-page .jump-link[aria-current="true"] {
-            background-color: #070b18;
-            color: #ffffff;
-            border-color: #070b18;
-        }
-        @media print {
-            .ishra-privacy-page .no-print {
-                display: none !important;
+
+        /* Responsive Adjustments */
+        @media (max-width: 640px) {
+            .hero-inner {
+                padding-top: 56px;
+                padding-bottom: 48px;
             }
-            .ishra-privacy-page {
-                background-color: #ffffff !important;
+
+            .content-section {
+                padding-top: 32px;
+                padding-bottom: 60px;
             }
-            .ishra-privacy-page .ishra-card {
-                box-shadow: none !important;
-                break-inside: avoid;
+
+            .policy-box {
+                padding: 22px 20px;
+                margin-bottom: 28px;
+            }
+
+            .policy-box h2,
+            .legal-block h2 {
+                font-size: 1.45rem;
+            }
+
+            .legal-block h2 {
+                margin-top: 28px;
             }
         }
     </style>
 </head>
-<body class="antialiased selection:bg-accent-600 selection:text-white">
+<body>
 
-    <!-- ==================== EMBEDDABLE PRIVACY POLICY (NO HEADER / NO NAV / NO FOOTER) ==================== -->
-    <main class="ishra-privacy-page min-h-screen w-full">
+    <!-- Standalone Embed-Ready Privacy Policy Page (No Header, Navbar, or Footer) -->
+    <main>
 
-        <!-- 1. COMPACT PAGE HEADER -->
-        <section class="ishra-hero-surface border-b border-[#e2e8f0]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-                    <div class="max-w-3xl">
-                        <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-accent-600 mb-2.5">
-                            PRIVACY POLICY
-                        </p>
-                        <h1 class="text-4xl sm:text-5xl font-extrabold text-navy-950 tracking-tight leading-[1.06] mb-3">
-                            Privacy Policy.
-                        </h1>
-                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-3">
-                            How Ishra handles browser-stored account details, shopping cart items, Cash on Delivery (COD) order information, and third-party references as an independent resource.
-                        </p>
-                        <p class="text-xs font-semibold text-slate-500">
-                            Last updated: December 2026 &bull; Independent third-party website
-                        </p>
-                    </div>
-
-                    <!-- Print & Copy Actions -->
-                    <div class="no-print flex flex-wrap items-center gap-2.5 shrink-0">
-                        <button
-                            id="copyPolicySummaryBtn"
-                            type="button"
-                            class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-[#e2e8f0] text-xs sm:text-sm font-semibold text-navy-950 shadow-xs transition-colors"
-                        >
-                            Copy Contact Info
-                        </button>
-                        <button
-                            id="printPrivacyBtn"
-                            type="button"
-                            class="px-4 py-2.5 rounded-xl bg-navy-950 hover:bg-navy-850 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors"
-                        >
-                            Print Policy
-                        </button>
-                    </div>
-                </div>
+        <!-- 1. Hero Section -->
+        <section class="hero-section">
+            <div class="container hero-inner">
+                <p class="eyebrow">LEGAL</p>
+                <h1 class="hero-title">Privacy Policy</h1>
+                <p class="hero-meta">Last updated: August 12, 2026</p>
             </div>
         </section>
 
-        <!-- 2. STICKY JUMP-NAV + STRUCTURED POLICY SECTIONS -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- 2. Main Content Section -->
+        <section class="content-section">
+            <div class="container">
 
-                <!-- Left Sticky Section Jump-Nav (Desktop) / Horizontal Scroll Strip (Mobile) -->
-                <aside class="no-print lg:col-span-4 lg:sticky lg:top-6 space-y-4">
-                    <div class="ishra-card p-4 sm:p-5 shadow-xs">
-                        <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-slate-500 mb-3 px-1">
-                            ON THIS PAGE
-                        </p>
-                        <nav aria-label="Privacy policy sections" class="flex lg:flex-col gap-2 overflow-x-auto pb-1 lg:pb-0">
-                            <a href="#information-we-collect" data-jump class="jump-link shrink-0 px-3.5 py-2 rounded-xl border border-[#e2e8f0] text-xs font-semibold text-navy-950 hover:bg-slate-50 transition-colors">
-                                1. Information We Collect
-                            </a>
-                            <a href="#how-we-use-information" data-jump class="jump-link shrink-0 px-3.5 py-2 rounded-xl border border-[#e2e8f0] text-xs font-semibold text-navy-950 hover:bg-slate-50 transition-colors">
-                                2. How We Use Information
-                            </a>
-                            <a href="#cod-order-details" data-jump class="jump-link shrink-0 px-3.5 py-2 rounded-xl border border-[#e2e8f0] text-xs font-semibold text-navy-950 hover:bg-slate-50 transition-colors">
-                                3. Cash on Delivery (COD) Details
-                            </a>
-                            <a href="#cookies-local-storage" data-jump class="jump-link shrink-0 px-3.5 py-2 rounded-xl border border-[#e2e8f0] text-xs font-semibold text-navy-950 hover:bg-slate-50 transition-colors">
-                                4. Cookies &amp; Local Storage
-                            </a>
-                            <a href="#third-party-links" data-jump class="jump-link shrink-0 px-3.5 py-2 rounded-xl border border-[#e2e8f0] text-xs font-semibold text-navy-950 hover:bg-slate-50 transition-colors">
-                                5. Third-Party Links &amp; Non-Affiliation
-                            </a>
-                            <a href="#retention-security" data-jump class="jump-link shrink-0 px-3.5 py-2 rounded-xl border border-[#e2e8f0] text-xs font-semibold text-navy-950 hover:bg-slate-50 transition-colors">
-                                6. Data Retention &amp; Security
-                            </a>
-                            <a href="#your-choices-rights" data-jump class="jump-link shrink-0 px-3.5 py-2 rounded-xl border border-[#e2e8f0] text-xs font-semibold text-navy-950 hover:bg-slate-50 transition-colors">
-                                7. Your Choices &amp; Rights
-                            </a>
-                            <a href="#contact-information" data-jump class="jump-link shrink-0 px-3.5 py-2 rounded-xl border border-[#e2e8f0] text-xs font-semibold text-navy-950 hover:bg-slate-50 transition-colors">
-                                8. Contact Information
-                            </a>
-                        </nav>
-                    </div>
+                <!-- Tinted Rounded Box -->
+                <div class="policy-box">
+                    <h2>Privacy Policy</h2>
+                    <p><strong>Effective Date:</strong> January 1, 2026</p>
+                </div>
 
-                    <div class="rounded-2xl bg-navy-950 text-white p-5 border border-navy-800 shadow-xs space-y-2">
-                        <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-blue-300">
-                            LOCAL STORAGE NOTE
-                        </p>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Ishra accounts and cart snapshots are stored locally in your browser—they are not server-backed SiriusXM accounts.
-                        </p>
-                    </div>
-                </aside>
+                <!-- Single-Column Legal Text Blocks -->
+                <div class="legal-content">
 
-                <!-- Right Policy Content Column -->
-                <div class="lg:col-span-8 space-y-6">
-
-                    <!-- Section 1 -->
-                    <article id="information-we-collect" class="ishra-card p-6 sm:p-8 shadow-xs space-y-3 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-accent-600">01 &bull; COLLECTION</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-950">Information We Collect</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            As an independent informational resource and refurbished car stereo retailer, Ishra minimizes data collection. Depending on how you use our pages, information may include:
-                        </p>
-                        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
-                            <li><strong class="text-navy-950">Local Account Details:</strong> If you create or edit a local profile on the Account page, your name, email, phone number, shipping address, and vehicle fitment notes are saved in your browser’s <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded text-navy-950">localStorage</code>.</li>
-                            <li><strong class="text-navy-950">Shopping Cart &amp; Order Records:</strong> Selected refurbished stereo models, quantities, and local order confirmations may be stored locally in your browser so you can review them during a session.</li>
-                            <li><strong class="text-navy-950">Direct Support Messages:</strong> If you email or call our support desk directly, we receive the contact details and inquiry context you choose to share.</li>
-                        </ul>
-                    </article>
-
-                    <!-- Section 2 -->
-                    <article id="how-we-use-information" class="ishra-card p-6 sm:p-8 shadow-xs space-y-3 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-accent-600">02 &bull; USAGE</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-950">How We Use Information</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Information entered into Ishra’s storefront or account tools is used strictly to:
-                        </p>
-                        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
-                            <li>Pre-fill customer and delivery details for convenience on future visits within the same browser.</li>
-                            <li>Coordinate refurbished car stereo availability, dispatch confirmation, and Cash on Delivery (COD) logistics.</li>
-                            <li>Respond to product fitment questions, order support requests, and delivery issues.</li>
-                            <li>Maintain site reliability, responsiveness, and accurate product disclosures.</li>
-                        </ul>
-                    </article>
-
-                    <!-- Section 3 -->
-                    <article id="cod-order-details" class="ishra-card p-6 sm:p-8 shadow-xs space-y-3 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-accent-600">03 &bull; FULFILLMENT</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-950">Cash on Delivery (COD) Order Details</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            When you place a Cash on Delivery order for a refurbished car stereo, accurate recipient details—such as full name, reachable phone number, street address, city, and postal/PIN code—are needed for courier routing and delivery verification.
-                        </p>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Ishra does not collect or store payment card numbers inside browser account profiles for COD orders; settlement occurs in cash upon delivery according to the checkout terms presented at order confirmation.
+                    <article class="legal-block">
+                        <h2>1. Ownership &amp; Website Identity</h2>
+                        <p>
+                            This Privacy Policy applies to the website Ishra (https://prateekgrewal123.github.io/radioguide/index.html), which is owned, operated, and maintained by Ishra. We respect your privacy and are committed to protecting any basic information collected through your interaction with our website.
                         </p>
                     </article>
 
-                    <!-- Section 4 -->
-                    <article id="cookies-local-storage" class="ishra-card p-6 sm:p-8 shadow-xs space-y-3 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-accent-600">04 &bull; BROWSER STORAGE</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-950">Cookies &amp; Local Storage</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Ishra relies primarily on browser <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded text-navy-950">localStorage</code> (rather than persistent cross-site advertising cookies) to remember your local profile, cart state, and UI preferences. Embedded elements—such as map tiles or external fonts—may set standard technical cookies or log basic request metadata under their own policies.
+                    <article class="legal-block">
+                        <h2>2. Information We Collect</h2>
+                        <p>
+                            <strong>Voluntary Information:</strong> If you contact us directly via email (vision@hpprinteruk.shop), we may retain your email address and message contents strictly to respond to your inquiry.
+                        </p>
+                        <p>
+                            <strong>Automated / Non-Personal Technical Data:</strong> Like most websites, our web server may log standard web analytics data, including your IP address, browser type, operating system, device details, pages viewed, and referral URLs. This information is non-personally identifiable and is used solely for website traffic analysis and operational maintenance.
                         </p>
                     </article>
 
-                    <!-- Section 5 -->
-                    <article id="third-party-links" class="ishra-card p-6 sm:p-8 shadow-xs space-y-3 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-accent-600">05 &bull; NON-AFFILIATION</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-950">Third-Party Links &amp; SiriusXM Non-Affiliation</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Ishra is an independent third-party informational resource and refurbished automotive audio retailer. We are <strong class="text-navy-950">not affiliated with, endorsed by, sponsored by, or associated with Sirius XM Holdings Inc., SiriusXM, or any of their subsidiaries</strong>.
-                        </p>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Links to <a href="https://www.siriusxm.com" target="_blank" rel="noopener noreferrer" class="ishra-link">SiriusXM.com</a>, official channel guides, or external mapping services open independent destinations governed by their respective privacy policies. We cannot access, view, or manage your official SiriusXM account.
+                    <article class="legal-block">
+                        <h2>3. Use of Cookies &amp; Analytics</h2>
+                        <p>
+                            We may use standard third-party web tools (such as Google Analytics or advertising tracking tags) that place cookies on your device. Cookies are small text files stored on your computer to measure site traffic, improve site functionality, and optimize ad performance. You can disable or block cookies at any time through your web browser settings.
                         </p>
                     </article>
 
-                    <!-- Section 6 -->
-                    <article id="retention-security" class="ishra-card p-6 sm:p-8 shadow-xs space-y-3 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-accent-600">06 &bull; SAFEGUARDS</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-950">Data Retention &amp; Security</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Browser-stored data remains on your device until you sign out, clear site data, or remove it in your browser settings. Because local storage resides on the client device, avoid storing sensitive financial credentials or passwords reused from critical services in local browser profiles.
+                    <article class="legal-block">
+                        <h2>4. Third-Party Advertising (Google Ads)</h2>
+                        <p>
+                            This website utilizes Google Ads services to serve informational ad campaigns. Google and its advertising network may use cookies or device identifiers to show ads based on user visits to this or other websites.
                         </p>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            For direct communications, we retain order and support records only as long as reasonably necessary to fulfill deliveries, resolve disputes, or meet applicable legal obligations.
+                        <p>
+                            We do not collect, store, sell, or trade sensitive personal user information. Users may opt out of personalized Google advertising by visiting the official Google Ads Settings.
                         </p>
                     </article>
 
-                    <!-- Section 7 -->
-                    <article id="your-choices-rights" class="ishra-card p-6 sm:p-8 shadow-xs space-y-3 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-accent-600">07 &bull; CONTROLS</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-950">Your Choices &amp; Rights</h2>
-                        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
-                            <li><strong class="text-navy-950">Edit or Sign Out:</strong> Update saved customer fields on the Account page or sign out to clear the active session.</li>
-                            <li><strong class="text-navy-950">Clear Local Storage:</strong> Remove stored cart items, local orders, or profile entries anytime through your browser’s site data controls.</li>
-                            <li><strong class="text-navy-950">Direct Requests:</strong> Contact us at <span class="font-semibold text-navy-950">ishraxmservice@gmail.com</span> with questions about direct support correspondence.</li>
-                        </ul>
+                    <article class="legal-block">
+                        <h2>5. Third-Party Non-Affiliation Disclosure</h2>
+                        <p>
+                            Ishra is an independent informational guide operated by Ishra. We do not collect personal billing information, credit card details, or subscription credentials on behalf of Sirius XM Holdings Inc. or any satellite radio company.
+                        </p>
                     </article>
 
-                    <!-- Section 8 -->
-                    <article id="contact-information" class="ishra-card p-6 sm:p-8 shadow-xs space-y-4 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-accent-600">08 &bull; CONTACT</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-950">Contact Information</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            For privacy questions or refurbished car stereo order support, reach out to Ishra using the details below:
-                        </p>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                            <div class="rounded-2xl bg-[#f6f8fc] border border-[#e2e8f0] p-4 flex items-start justify-between gap-3">
-                                <div class="min-w-0">
-                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Store Email</span>
-                                    <a id="privacyEmail" href="mailto:ishraxmservice@gmail.com" class="ishra-link text-sm break-all block mt-1">
-                                        ishraxmservice@gmail.com
-                                    </a>
-                                </div>
-                                <button
-                                    type="button"
-                                    data-copy="privacyEmail"
-                                    class="copy-field-btn no-print shrink-0 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-[#e2e8f0] text-xs font-semibold text-navy-950 transition-colors"
-                                >
-                                    Copy
-                                </button>
-                            </div>
-
-                            <div class="rounded-2xl bg-[#f6f8fc] border border-[#e2e8f0] p-4 flex items-start justify-between gap-3">
-                                <div class="min-w-0">
-                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Address</span>
-                                    <span id="privacyAddress" class="text-xs sm:text-sm font-medium text-navy-950 block mt-1 leading-snug">
-                                        H No 32/318, Block 32, Chilla Saroda Khadar, East Delhi, Delhi-910011
-                                    </span>
-                                </div>
-                                <button
-                                    type="button"
-                                    data-copy="privacyAddress"
-                                    class="copy-field-btn no-print shrink-0 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-[#e2e8f0] text-xs font-semibold text-navy-950 transition-colors"
-                                >
-                                    Copy
-                                </button>
-                            </div>
-                        </div>
-
-                        <p class="text-xs text-slate-500 leading-relaxed pt-1">
-                            For official SiriusXM account, billing, or subscription privacy requests, use SiriusXM’s official support channels (listed reference care line: <strong class="text-navy-950">1-800-689-6881</strong>).
+                    <article class="legal-block">
+                        <h2>6. Data Protection &amp; Sharing</h2>
+                        <p>
+                            We do not sell, rent, lease, or distribute your personal contact information or visitor data to third parties. Information is disclosed only if required by applicable legal regulations or enforceable governmental requests.
                         </p>
                     </article>
 
                 </div>
+
             </div>
         </section>
 
     </main>
 
-    <!-- Copy-to-Clipboard Toast Notification -->
-    <div
-        id="privacyToast"
-        class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden rounded-full bg-navy-950 text-white text-xs font-semibold px-4 py-2.5 shadow-xl border border-slate-700"
-        role="status"
-        aria-live="polite"
-    ></div>
-
-    <!-- ==================== SELF-CONTAINED SCRIPT ==================== -->
-    <script>
-        (function () {
-            const toastEl = document.getElementById('privacyToast');
-            const jumpLinks = Array.from(document.querySelectorAll('[data-jump]'));
-            const sections = jumpLinks
-                .map((link) => document.querySelector(link.getAttribute('href')))
-                .filter(Boolean);
-
-            let toastTimer = null;
-
-            function showToast(message) {
-                toastEl.textContent = message;
-                toastEl.classList.remove('hidden');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toastEl.classList.add('hidden');
-                }, 2200);
-            }
-
-            function copyToClipboard(text, label) {
-                const done = () => showToast(`Copied ${label}`);
-                try {
-                    const ta = document.createElement('textarea');
-                    ta.value = text;
-                    ta.setAttribute('readonly', '');
-                    ta.style.position = 'absolute';
-                    ta.style.left = '-9999px';
-                    document.body.appendChild(ta);
-                    ta.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(ta);
-                    done();
-                } catch (e) {
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(text).then(done).catch(() => {
-                            showToast('Unable to copy in this browser');
-                        });
-                    }
-                }
-            }
-
-            document.querySelectorAll('.copy-field-btn').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const target = document.getElementById(btn.getAttribute('data-copy'));
-                    if (!target) return;
-                    const text = target.textContent.trim();
-                    const prev = btn.textContent;
-                    copyToClipboard(text, text);
-                    btn.textContent = 'Copied';
-                    setTimeout(() => {
-                        btn.textContent = prev;
-                    }, 1500);
-                });
-            });
-
-            document.getElementById('copyPolicySummaryBtn').addEventListener('click', () => {
-                const info = 'Ishra — Email: ishraxmservice@gmail.com | Address: H No 32/318, Block 32, Chilla Saroda Khadar, East Delhi, Delhi-910011';
-                copyToClipboard(info, 'contact details');
-            });
-
-            document.getElementById('printPrivacyBtn').addEventListener('click', () => {
-                window.print();
-            });
-
-            function updateActiveJumpLink() {
-                const scrollPos = window.scrollY + 140;
-                let activeId = sections[0] ? sections[0].id : '';
-                for (const sec of sections) {
-                    if (sec.offsetTop <= scrollPos) {
-                        activeId = sec.id;
-                    }
-                }
-                jumpLinks.forEach((link) => {
-                    const isMatch = link.getAttribute('href') === `#${activeId}`;
-                    link.setAttribute('aria-current', isMatch ? 'true' : 'false');
-                });
-            }
-
-            jumpLinks.forEach((link) => {
-                link.addEventListener('click', () => {
-                    jumpLinks.forEach((l) => l.setAttribute('aria-current', 'false'));
-                    link.setAttribute('aria-current', 'true');
-                });
-            });
-
-            window.addEventListener('scroll', updateActiveJumpLink, { passive: true });
-            updateActiveJumpLink();
-        })();
-    </script>
 </body>
 </html>
-
-
 
 
 
@@ -588,7 +430,7 @@
                     </p>
                     <div class="text-xs space-y-1.5 pt-1 text-slate-400">
                         <p><strong class="text-slate-200">Phone:</strong> 1-800-689-6881</p>
-                        <p><strong class="text-slate-200">Email:</strong> ishraxmservice@gmail.com</p>
+                        <p><strong class="text-slate-200">Email:</strong> ishraxmserice@gmail.com</p>
                         <p><strong class="text-slate-200">Address:</strong> H No 32/318, Block 32, Chilla Saroda Khadar, East Delhi, Delhi-910011</p>
                     </div>
                 </div>
