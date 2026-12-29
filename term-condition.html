@@ -141,420 +141,118 @@
 
 
 
-
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Terms &amp; Conditions — Ishra</title>
-    <!-- Tailwind CSS CDN -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms &amp; Conditions | SRSatellite Radio Guide</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Google Fonts: Plus Jakarta Sans (700, 800) & Inter (400, 500, 600) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind Configuration -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        navy: {
-                            950: '#060a14',
-                            900: '#0b1220',
-                            850: '#0f172a',
-                            800: '#1e293b',
-                        },
-                        royal: {
-                            600: '#1d4ed8',
-                            500: '#2563eb',
-                        }
+                        navy: '#0b1221',
+                        brandBlue: '#2563eb',
+                        slateMuted: '#475569',
+                        bodyText: '#334155',
                     }
                 }
             }
         }
     </script>
     <style>
-        /* Scoped styling strictly inside .ishra-terms-page for safe embedding */
-        .ishra-terms-page {
-            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
-        }
-        .ishra-terms-page .ishra-hero-surface {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 55%, #eff6ff 100%);
-        }
-        .ishra-terms-page .ishra-card {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 20px;
-        }
-        .ishra-terms-page .ishra-link {
-            color: #2563eb;
-            font-weight: 600;
-        }
-        .ishra-terms-page .ishra-link:hover {
-            color: #1d4ed8;
-            text-decoration: underline;
-        }
-        .ishra-terms-page .terms-jump[aria-current="true"] {
-            background-color: #0b1220;
-            color: #ffffff;
-            border-color: #0b1220;
-        }
-        @media print {
-            .ishra-terms-page .no-print {
-                display: none !important;
-            }
-            .ishra-terms-page {
-                background-color: #ffffff !important;
-            }
-            .ishra-terms-page .ishra-card {
-                box-shadow: none !important;
-                break-inside: avoid;
-            }
+        /* Full-width subtle pale blue/lavender radial gradient glow on the right side */
+        .hero-glow {
+            background: radial-gradient(circle at 80% 30%, #e0e7ff 0%, #f5f3ff 35%, #ffffff 70%);
         }
     </style>
 </head>
-<body class="antialiased selection:bg-royal-500 selection:text-white">
+<body class="bg-white text-bodyText font-sans antialiased">
 
-    <!-- ==================== EMBEDDABLE TERMS & CONDITIONS (NO HEADER / NO NAV / NO FOOTER) ==================== -->
-    <main class="ishra-terms-page min-h-screen w-full">
+    <!-- Standalone Embed-Ready Terms & Conditions Page (No Header, Navbar, or Footer) -->
+    <main class="w-full">
 
-        <!-- 1. COMPACT HERO HEADER -->
-        <section class="ishra-hero-surface border-b border-slate-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-                    <div class="max-w-3xl">
-                        <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-royal-500 mb-2.5">
-                            LEGAL &amp; USAGE TERMS
-                        </p>
-                        <h1 class="text-4xl sm:text-5xl font-extrabold text-navy-850 tracking-tight leading-[1.06] mb-3">
-                            Terms &amp; Conditions.
-                        </h1>
-                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-3">
-                            Terms governing your use of Ishra’s independent SiriusXM informational guides, browser-stored account tools, and refurbished car stereo Cash on Delivery (COD) storefront.
-                        </p>
-                        <p class="text-xs font-semibold text-slate-500">
-                            Last updated: December 27, 2026 &bull; Independent third-party website
-                        </p>
-                    </div>
-
-                    <!-- Action Buttons -->
-                    <div class="no-print flex flex-wrap items-center gap-2.5 shrink-0">
-                        <button
-                            id="copySupportEmailBtn"
-                            type="button"
-                            class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-navy-850 shadow-xs transition-colors"
-                        >
-                            Copy Support Email
-                        </button>
-                        <button
-                            id="printTermsBtn"
-                            type="button"
-                            class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-850 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors"
-                        >
-                            Print Terms
-                        </button>
-                    </div>
-                </div>
+        <!-- 1. Hero Section -->
+        <section class="hero-glow w-full border-b border-slate-100" style="padding: 80px 24px 60px;">
+            <div class="max-w-[900px] mx-auto">
+                <!-- Eyebrow Label -->
+                <p class="uppercase font-bold text-brandBlue mb-4" style="font-size: 0.75rem; letter-spacing: 0.1em;">
+                    LEGAL
+                </p>
+                <!-- Main Heading -->
+                <h1 class="font-display font-extrabold text-navy mb-4" style="font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1.1; letter-spacing: -0.03em;">
+                    Terms &amp; Conditions
+                </h1>
+                <!-- Subtitle / Last Updated Meta Line -->
+                <p class="font-sans text-slateMuted" style="font-size: 0.95rem;">
+                    Last updated: August 12, 2026
+                </p>
             </div>
         </section>
 
-        <!-- 2. STICKY JUMP-NAV PILLS + STRUCTURED TERMS SECTIONS -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- 2. Content Section (Single-Column Clean Layout) -->
+        <section class="bg-white w-full px-6 py-12 sm:py-16">
+            <div class="max-w-[900px] mx-auto">
 
-                <!-- Left Sticky Jump-Nav Pills -->
-                <aside class="no-print lg:col-span-4 lg:sticky lg:top-6 space-y-4">
-                    <div class="ishra-card p-4 sm:p-5 shadow-xs">
-                        <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-slate-500 mb-3 px-1">
-                            SECTIONS
-                        </p>
-                        <nav aria-label="Terms and conditions sections" class="flex lg:flex-col gap-2 overflow-x-auto pb-1 lg:pb-0">
-                            <a href="#acceptance-status" data-terms-jump class="terms-jump shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-navy-850 hover:bg-slate-50 transition-colors">
-                                1. Acceptance &amp; Independent Status
-                            </a>
-                            <a href="#guides-snapshots" data-terms-jump class="terms-jump shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-navy-850 hover:bg-slate-50 transition-colors">
-                                2. Guides, Plans &amp; Snapshots
-                            </a>
-                            <a href="#refurbished-stereos" data-terms-jump class="terms-jump shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-navy-850 hover:bg-slate-50 transition-colors">
-                                3. Refurbished Stereos &amp; Fitment
-                            </a>
-                            <a href="#orders-cod" data-terms-jump class="terms-jump shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-navy-850 hover:bg-slate-50 transition-colors">
-                                4. Orders, COD &amp; Verification
-                            </a>
-                            <a href="#local-account" data-terms-jump class="terms-jump shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-navy-850 hover:bg-slate-50 transition-colors">
-                                5. Local Account &amp; Storage
-                            </a>
-                            <a href="#intellectual-property" data-terms-jump class="terms-jump shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-navy-850 hover:bg-slate-50 transition-colors">
-                                6. Intellectual Property &amp; Marks
-                            </a>
-                            <a href="#limitation-liability" data-terms-jump class="terms-jump shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-navy-850 hover:bg-slate-50 transition-colors">
-                                7. Limitation of Liability
-                            </a>
-                            <a href="#governing-law-contact" data-terms-jump class="terms-jump shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-navy-850 hover:bg-slate-50 transition-colors">
-                                8. Governing Law &amp; Contact
-                            </a>
-                        </nav>
-                    </div>
+                <!-- 1. Acceptance of Terms -->
+                <article style="margin-bottom: 40px;">
+                    <h2 class="font-display font-extrabold text-navy" style="font-size: 1.65rem; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.25;">
+                        1. Acceptance of Terms
+                    </h2>
+                    <p class="font-sans text-bodyText" style="font-size: 1rem; line-height: 1.7;">
+                        By accessing and using SRSatellite Radio Guide (owned and operated by Sumit Thakur), you agree to comply with and be bound by these Terms of Service.
+                    </p>
+                </article>
 
-                    <div class="rounded-2xl bg-navy-900 text-white p-5 border border-navy-800 shadow-xs space-y-2">
-                        <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-blue-300">
-                            NON-AFFILIATION NOTICE
-                        </p>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Ishra is not affiliated with, endorsed by, sponsored by, or associated with SiriusXM Radio Inc. or Sirius XM Holdings Inc.
-                        </p>
-                    </div>
-                </aside>
+                <!-- 2. Informational Purpose Only -->
+                <article style="margin-bottom: 40px;">
+                    <h2 class="font-display font-extrabold text-navy" style="font-size: 1.65rem; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.25;">
+                        2. Informational Purpose Only
+                    </h2>
+                    <p class="font-sans text-bodyText" style="font-size: 1rem; line-height: 1.7;">
+                        All articles, guides, and information available on this site are for general educational and informational purposes only. We make every effort to ensure accuracy, but we do not guarantee that the information is error-free or complete.
+                    </p>
+                </article>
 
-                <!-- Right Content Column -->
-                <div class="lg:col-span-8 space-y-6">
+                <!-- 3. Third-Party Non-Affiliation -->
+                <article style="margin-bottom: 40px;">
+                    <h2 class="font-display font-extrabold text-navy" style="font-size: 1.65rem; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.25;">
+                        3. Third-Party Non-Affiliation
+                    </h2>
+                    <p class="font-sans text-bodyText" style="font-size: 1rem; line-height: 1.7;">
+                        SRSatellite Radio Guide is an independent site owned by Sumit Thakur. We are not affiliated with, authorized by, sponsored by, or endorsed by Sirius XM Holdings Inc. All trademarks, service marks, logos, and brand names featured on this site belong to their respective owners.
+                    </p>
+                </article>
 
-                    <!-- 1. Acceptance of Terms & Independent Status -->
-                    <article id="acceptance-status" class="ishra-card p-6 sm:p-8 shadow-xs space-y-3 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-royal-500">01 &bull; ACCEPTANCE</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-850">Acceptance of Terms &amp; Independent Status</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            By accessing or browsing Ishra, you agree to these Terms &amp; Conditions. If you do not agree with any part of these terms, please discontinue use of the site and storefront.
-                        </p>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Ishra operates as an <strong class="text-navy-850">independent third-party informational resource and refurbished car stereo retailer</strong>. We have no corporate affiliation, sponsorship, partnership, or endorsement from <strong class="text-navy-850">SiriusXM Radio Inc.</strong> or <strong class="text-navy-850">Sirius XM Holdings Inc.</strong> We cannot access, activate, bill, or modify official SiriusXM accounts.
-                        </p>
-                    </article>
+                <!-- 4. Limitation of Liability -->
+                <article>
+                    <h2 class="font-display font-extrabold text-navy" style="font-size: 1.65rem; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.25;">
+                        4. Limitation of Liability
+                    </h2>
+                    <p class="font-sans text-bodyText" style="font-size: 1rem; line-height: 1.7;">
+                        We are not liable for any direct, indirect, or incidental damages resulting from your use of the advice, guides, or informational materials provided on this website.
+                    </p>
+                </article>
 
-                    <!-- 2. Informational Guides, Plans & Pricing Snapshots -->
-                    <article id="guides-snapshots" class="ishra-card p-6 sm:p-8 shadow-xs space-y-3 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-royal-500">02 &bull; INFORMATIONAL USE</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-850">Informational Guides, Plans &amp; Pricing Snapshots</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Channel overviews, setup instructions, and subscription plan tables on Ishra are reference snapshots intended to help visitors understand satellite radio concepts.
-                        </p>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Official prices, promotional offers, taxes, fees, listening tiers, and channel lineups are <strong class="text-navy-850">subject to change without notice</strong>. Always verify current offers and eligibility directly on <a href="https://www.siriusxm.com" target="_blank" rel="noopener noreferrer" class="ishra-link">SiriusXM.com</a> before subscribing.
-                        </p>
-                    </article>
-
-                    <!-- 3. Refurbished Car Stereos, Availability & Condition -->
-                    <article id="refurbished-stereos" class="ishra-card p-6 sm:p-8 shadow-xs space-y-3 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-royal-500">03 &bull; HARDWARE</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-850">Refurbished Car Stereos, Availability &amp; Condition</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            All refurbished car stereos (including Grade A and Grade A- units) are subject to inventory availability and may sell out without prior notice.
-                        </p>
-                        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
-                            <li><strong class="text-navy-850">Condition &amp; Grading:</strong> Units are inspected and tested for core operation, though minor cosmetic marks or packaging differences may occur.</li>
-                            <li><strong class="text-navy-850">Compatibility &amp; Accessories Check:</strong> Review each product’s dimensions, dash opening requirements, wiring harness needs, camera inputs, and included accessories before ordering. Separate SiriusXM tuner modules or antennas may be required for satellite reception.</li>
-                        </ul>
-                    </article>
-
-                    <!-- 4. Orders, Cash on Delivery (COD) & Verification -->
-                    <article id="orders-cod" class="ishra-card p-6 sm:p-8 shadow-xs space-y-3 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-royal-500">04 &bull; CHECKOUT &amp; COD</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-850">Orders, Cash on Delivery (COD) &amp; Verification</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Specific Cash on Delivery (COD) terms, itemized totals, and dispatch instructions are presented and confirmed at checkout. By submitting an order, you agree to provide accurate contact and delivery details.
-                        </p>
-                        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
-                            <li><strong class="text-navy-850">Verification:</strong> Orders may be subject to phone/address confirmation and serviceable delivery zone coverage.</li>
-                            <li><strong class="text-navy-850">Delivery Inspection:</strong> Inspect the outer parcel upon arrival and settle payment in cash per the checkout terms. Report transit damage promptly to our store desk.</li>
-                            <li><strong class="text-navy-850">Cancellations:</strong> Requests to cancel or update an order should be made before dispatch; repeated refused COD deliveries may limit future COD eligibility.</li>
-                        </ul>
-                    </article>
-
-                    <!-- 5. Local Browser Account & Storage -->
-                    <article id="local-account" class="ishra-card p-6 sm:p-8 shadow-xs space-y-3 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-royal-500">05 &bull; LOCAL ACCOUNT</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-850">Local Browser Account &amp; Storage</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Ishra’s Account feature uses browser <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded text-navy-850">localStorage</code> to save customer details, vehicle notes, and local order history on your device. <strong class="text-navy-850">This is not a server account</strong> and does not sync across devices or connect to SiriusXM’s servers.
-                        </p>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Clearing browser data or switching browsers will remove locally stored profile records. Do not store sensitive banking credentials or passwords reused from critical accounts in local browser storage.
-                        </p>
-                    </article>
-
-                    <!-- 6. Intellectual Property & Trademarks -->
-                    <article id="intellectual-property" class="ishra-card p-6 sm:p-8 shadow-xs space-y-3 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-royal-500">06 &bull; TRADEMARKS</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-850">Intellectual Property &amp; Trademarks</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Original layout structures, copy written for Ishra, and site compilations belong to Ishra or its licensors. All third-party trademarks, service marks, logos, and brand names—including “SiriusXM,” “Alpine,” “Pioneer,” and “Kenwood”—remain the property of their respective owners and are used solely for nominative identification and descriptive reference.
-                        </p>
-                    </article>
-
-                    <!-- 7. Limitation of Liability & Disclaimers -->
-                    <article id="limitation-liability" class="ishra-card p-6 sm:p-8 shadow-xs space-y-3 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-royal-500">07 &bull; LIABILITY</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-850">Limitation of Liability &amp; Disclaimers</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Content and refurbished listings are provided on an “as is” and “as available” basis without warranties of uninterrupted availability, error-free snapshots, or universal vehicle fitment.
-                        </p>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            To the maximum extent permitted by applicable law, Ishra is not liable for indirect, incidental, special, or consequential damages, third-party subscription changes, installation errors, or courier delays beyond our reasonable control.
-                        </p>
-                    </article>
-
-                    <!-- 8. Governing Law, Contact & Updates -->
-                    <article id="governing-law-contact" class="ishra-card p-6 sm:p-8 shadow-xs space-y-4 scroll-mt-6">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-royal-500">08 &bull; GOVERNANCE &amp; CONTACT</p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-850">Governing Law, Contact &amp; Updates</h2>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            We may revise these Terms &amp; Conditions periodically by updating the “Last updated” date above. Continued use of Ishra after updates constitutes acceptance of the revised terms. Where permitted by law, disputes relating to site use are subject to applicable local jurisdiction.
-                        </p>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex items-start justify-between gap-3">
-                                <div class="min-w-0 space-y-1">
-                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Support Emails</span>
-                                    <a id="termsEmailPrimary" href="mailto:ishraoffice123@gmail.com" class="ishra-link text-xs sm:text-sm break-all block">
-                                        ishraoffice123@gmail.com
-                                    </a>
-                                    <a id="termsEmailSecondary" href="mailto:ishraxmservice@gmail.com" class="ishra-link text-xs sm:text-sm break-all block">
-                                        ishraxmservice@gmail.com
-                                    </a>
-                                </div>
-                                <button
-                                    type="button"
-                                    data-copy-id="termsEmailPrimary"
-                                    class="copy-btn no-print shrink-0 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-navy-850 transition-colors"
-                                >
-                                    Copy
-                                </button>
-                            </div>
-
-                            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex items-start justify-between gap-3">
-                                <div class="min-w-0 space-y-1">
-                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Address &amp; Official Care Line</span>
-                                    <span id="termsAddress" class="text-xs font-medium text-navy-850 block leading-snug">
-                                        H No 32/318, Block 32, Chilla Saroda Khadar, East Delhi, Delhi-910011
-                                    </span>
-                                    <span id="termsPhone" class="text-xs font-bold text-slate-700 block pt-0.5">
-                                        Official SiriusXM Listener Care: 1-800-689-6881
-                                    </span>
-                                </div>
-                                <button
-                                    type="button"
-                                    data-copy-id="termsAddress"
-                                    class="copy-btn no-print shrink-0 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-navy-850 transition-colors"
-                                >
-                                    Copy
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                </div>
             </div>
         </section>
 
     </main>
 
-    <!-- Copy-to-Clipboard Toast Notification -->
-    <div
-        id="termsToast"
-        class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden rounded-full bg-navy-900 text-white text-xs font-semibold px-4 py-2.5 shadow-xl border border-slate-700"
-        role="status"
-        aria-live="polite"
-    ></div>
-
-    <!-- ==================== SELF-CONTAINED SCRIPT ==================== -->
-    <script>
-        (function () {
-            const toastEl = document.getElementById('termsToast');
-            const jumpLinks = Array.from(document.querySelectorAll('[data-terms-jump]'));
-            const sections = jumpLinks
-                .map((link) => document.querySelector(link.getAttribute('href')))
-                .filter(Boolean);
-
-            let toastTimer = null;
-
-            function showToast(message) {
-                toastEl.textContent = message;
-                toastEl.classList.remove('hidden');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toastEl.classList.add('hidden');
-                }, 2200);
-            }
-
-            function copyText(text, label) {
-                const done = () => showToast(`Copied ${label}`);
-                try {
-                    const helper = document.createElement('textarea');
-                    helper.value = text;
-                    helper.setAttribute('readonly', '');
-                    helper.style.position = 'absolute';
-                    helper.style.left = '-9999px';
-                    document.body.appendChild(helper);
-                    helper.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(helper);
-                    done();
-                } catch (err) {
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(text).then(done).catch(() => {
-                            showToast('Unable to copy in this browser');
-                        });
-                    }
-                }
-            }
-
-            document.querySelectorAll('.copy-btn').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const target = document.getElementById(btn.getAttribute('data-copy-id'));
-                    if (!target) return;
-                    const text = target.textContent.trim();
-                    const prev = btn.textContent;
-                    copyText(text, text);
-                    btn.textContent = 'Copied';
-                    setTimeout(() => {
-                        btn.textContent = prev;
-                    }, 1500);
-                });
-            });
-
-            document.getElementById('copySupportEmailBtn').addEventListener('click', () => {
-                copyText('ishraoffice123@gmail.com', 'ishraoffice123@gmail.com');
-            });
-
-            document.getElementById('printTermsBtn').addEventListener('click', () => {
-                window.print();
-            });
-
-            function updateActiveJump() {
-                const scrollPos = window.scrollY + 140;
-                let currentId = sections[0] ? sections[0].id : '';
-                for (const sec of sections) {
-                    if (sec.offsetTop <= scrollPos) {
-                        currentId = sec.id;
-                    }
-                }
-                jumpLinks.forEach((link) => {
-                    link.setAttribute('aria-current', link.getAttribute('href') === `#${currentId}` ? 'true' : 'false');
-                });
-            }
-
-            jumpLinks.forEach((link) => {
-                link.addEventListener('click', () => {
-                    jumpLinks.forEach((l) => l.setAttribute('aria-current', 'false'));
-                    link.setAttribute('aria-current', 'true');
-                });
-            });
-
-            window.addEventListener('scroll', updateActiveJump, { passive: true });
-            updateActiveJump();
-        })();
-    </script>
 </body>
 </html>
-
-
-
 
 
 
@@ -581,7 +279,7 @@
                     </p>
                     <div class="text-xs space-y-1.5 pt-1 text-slate-400">
                         <p><strong class="text-slate-200">Phone:</strong> 1-800-689-6881</p>
-                        <p><strong class="text-slate-200">Email:</strong> ishraxmservice@gmail.com</p>
+                        <p><strong class="text-slate-200">Email:</strong> ishraxmserice@gmail.com</p>
                         <p><strong class="text-slate-200">Address:</strong> H No 32/318, Block 32, Chilla Saroda Khadar, East Delhi, Delhi-910011</p>
                     </div>
                 </div>
