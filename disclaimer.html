@@ -136,391 +136,118 @@
 
 
 
-
-
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Disclaimer — Ishra</title>
-    <!-- Tailwind CSS CDN -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Third-Party Disclaimer | SRSatellite Radio Guide</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind Config for Custom Colors & Fonts -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        navy: {
-                            950: '#070b14',
-                            900: '#0b1020',
-                            850: '#101830',
-                            800: '#172240',
-                        },
-                        brandBlue: {
-                            600: '#1d4ed8',
-                            500: '#2563eb',
-                        }
+                        navy: '#0b1221',
+                        brandBlue: '#2563eb',
+                        slateMuted: '#475569',
+                        bodyText: '#334155',
                     }
                 }
             }
         }
     </script>
     <style>
-        /* Embed-safe scoped styling inside .ishra-disclaimer-page */
-        .ishra-disclaimer-page {
-            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
-        }
-        .ishra-disclaimer-page .ishra-hero-surface {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 55%, #eff6ff 100%);
-        }
-        .ishra-disclaimer-page .ishra-card {
-            border-radius: 20px;
-            background-color: #ffffff;
-            border: 1px solid rgba(226, 232, 240, 0.95);
-        }
-        .ishra-disclaimer-page .ishra-link {
-            color: #1d4ed8;
-        }
-        .ishra-disclaimer-page .ishra-link:hover {
-            color: #1e40af;
-            text-decoration: underline;
-        }
-        @media print {
-            .ishra-disclaimer-page .no-print {
-                display: none !important;
-            }
-            .ishra-disclaimer-page {
-                background-color: #ffffff !important;
-            }
-            .ishra-disclaimer-page .ishra-card {
-                box-shadow: none !important;
-                break-inside: avoid;
-            }
+        /* Soft pale blue/lavender radial gradient glow on the right side */
+        .hero-glow {
+            background:
+                radial-gradient(ellipse 65% 85% at 88% 15%, rgba(219, 226, 255, 0.85) 0%, rgba(235, 240, 255, 0.45) 42%, rgba(255, 255, 255, 0) 75%),
+                #ffffff;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-brandBlue-600 selection:text-white">
+<body class="bg-white text-bodyText font-sans antialiased">
 
-    <!-- ==================== EMBEDDABLE DISCLAIMER PAGE (NO HEADER / NO NAV / NO FOOTER) ==================== -->
-    <main class="ishra-disclaimer-page min-h-screen w-full">
+    <!-- Standalone Embed-Ready Disclaimer Page (No Header, Navbar, or Footer) -->
+    <main class="w-full">
 
-        <!-- 1. COMPACT HERO WITH EYEBROW, H1, METADATA & QUICK JUMP LINKS -->
-        <section class="ishra-hero-surface border-b border-slate-200/80">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-                    <div class="max-w-3xl">
-                        <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-brandBlue-600 mb-2.5">
-                            LEGAL &amp; COMPLIANCE
-                        </p>
-                        <h1 class="text-4xl sm:text-5xl font-extrabold text-navy-950 tracking-tight leading-[1.06] mb-3">
-                            Disclaimer.
-                        </h1>
-                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
-                            Important disclosures regarding Ishra’s independent third-party status, informational SiriusXM guides, refurbished car stereo listings, and order terms.
-                        </p>
-                        <p class="text-xs font-semibold text-slate-500">
-                            Last updated: December 2026
-                        </p>
-                    </div>
-
-                    <!-- Minimal Print / Copy Summary Actions -->
-                    <div class="no-print flex flex-wrap items-center gap-2.5 shrink-0">
-                        <button
-                            id="copySummaryBtn"
-                            type="button"
-                            class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-navy-950 shadow-xs transition-colors"
-                        >
-                            Copy Summary
-                        </button>
-                        <button
-                            id="printPageBtn"
-                            type="button"
-                            class="px-4 py-2.5 rounded-xl bg-navy-950 hover:bg-navy-850 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors"
-                        >
-                            Print Disclaimer
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Quick Jump Links -->
-                <nav aria-label="Disclaimer sections" class="no-print flex flex-wrap items-center gap-2 mt-8 pt-6 border-t border-slate-200/70">
-                    <a href="#non-affiliation" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-navy-950 transition-colors">
-                        Non-Affiliation
-                    </a>
-                    <a href="#informational-content" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-navy-950 transition-colors">
-                        Informational Content
-                    </a>
-                    <a href="#refurbished-cod" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-navy-950 transition-colors">
-                        Refurbished Hardware &amp; COD
-                    </a>
-                    <a href="#official-support" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-navy-950 transition-colors">
-                        Official Support
-                    </a>
-                </nav>
-            </div>
-        </section>
-
-        <!-- 2. PROMINENT DARK NAVY NON-AFFILIATION BANNER -->
-        <section id="non-affiliation" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">
-            <div class="rounded-3xl bg-navy-950 text-white p-6 sm:p-9 shadow-lg border border-navy-800">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                    <div class="space-y-2.5 max-w-4xl">
-                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-navy-850 border border-slate-700/80 text-[10px] font-bold tracking-[0.14em] uppercase text-blue-300">
-                            THIRD-PARTY NON-AFFILIATION NOTICE
-                        </span>
-                        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
-                            Ishra is an independent third-party informational resource and refurbished car stereo retailer.
-                        </h2>
-                        <p id="disclaimerSummaryText" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Ishra is not affiliated with, endorsed by, sponsored by, or associated with Sirius XM Holdings Inc., SiriusXM, or any of their subsidiaries. All trademarks, service marks, logos, and brand names—including “SiriusXM” and third-party audio hardware marks—remain the property of their respective owners and are used strictly for nominative identification and reference.
-                        </p>
-                    </div>
+        <!-- 1. Hero Section -->
+        <section class="hero-glow w-full border-b border-slate-100">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 sm:pt-20 pb-14 sm:pb-20">
+                <div class="max-w-3xl">
+                    <!-- Eyebrow Label -->
+                    <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-brandBlue mb-4">
+                        LEGAL
+                    </p>
+                    <!-- Extra-Bold Main Heading -->
+                    <h1 class="font-display font-extrabold text-navy text-[2.4rem] sm:text-[3.5rem] lg:text-[4rem] leading-[1.08] tracking-[-0.035em]">
+                        Third-Party Disclaimer
+                    </h1>
                 </div>
             </div>
         </section>
 
-        <!-- 3. STRUCTURED LEGAL SECTIONS -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+        <!-- 2. Main Content Section (Single-Column Clean Layout) -->
+        <section class="bg-white w-full">
+            <div class="max-w-[900px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20 space-y-12 sm:space-y-14">
 
-            <!-- Row 1: Independent Third-Party Status & Pricing/Plan Snapshots -->
-            <div id="informational-content" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-                <article class="ishra-card p-6 sm:p-8 shadow-xs space-y-3">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-brandBlue-600">01 &bull; STATUS &amp; TRADEMARKS</p>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-navy-950">Independent Third-Party Status &amp; Trademarks</h2>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        This website is operated independently by Ishra. References to SiriusXM plans, channels, or support lines are provided solely to help visitors understand general satellite radio concepts alongside our refurbished car stereo catalog.
-                    </p>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Product names such as Alpine, Pioneer, and Kenwood are referenced to describe refurbished automotive head units listed in our store. Mention of any brand does not imply an authorized dealership partnership or factory warranty transfer unless explicitly stated on the product record.
+                <!-- 1. Ownership & Operator Details -->
+                <article>
+                    <h2 class="font-display font-extrabold text-navy text-2xl sm:text-[2rem] tracking-[-0.025em] leading-tight mb-4">
+                        1. Ownership &amp; Operator Details
+                    </h2>
+                    <p class="text-[15.5px] sm:text-base text-bodyText leading-[1.75]">
+                        This website is owned, managed, and operated by Ishra, doing business as SRSatellite Radio Guide ("we," "us," or "our").
                     </p>
                 </article>
 
-                <article class="ishra-card p-6 sm:p-8 shadow-xs space-y-3">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-brandBlue-600">02 &bull; SUBSCRIPTION SNAPSHOTS</p>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-navy-950">Pricing &amp; Plan Snapshots</h2>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Any monthly rates, promotional tiers, channel groupings, or listening-mode descriptions displayed on Ishra are informational snapshots only. Official SiriusXM rates, taxes, fees, introductory offers, content lineups, and eligibility requirements change frequently.
-                    </p>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Always verify current subscription terms directly on <a href="https://www.siriusxm.com" target="_blank" rel="noopener noreferrer" class="ishra-link font-semibold">SiriusXM.com</a> before enrolling, renewing, or modifying an account.
-                    </p>
-                </article>
-            </div>
-
-            <!-- Row 2: Refurbished Hardware Condition & Cash on Delivery (COD) Order Terms -->
-            <div id="refurbished-cod" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-                <article class="ishra-card p-6 sm:p-8 shadow-xs space-y-3">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-brandBlue-600">03 &bull; HARDWARE DISCLOSURES</p>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-navy-950">Refurbished Hardware Condition &amp; Compatibility</h2>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Refurbished car stereos are subject to stock availability and cosmetic grading (such as Grade A or Grade A-). Minor handling marks, packaging variations, or accessory differences may occur depending on the batch.
-                    </p>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Customers are responsible for verifying dashboard dimensions, wiring harnesses, dash kits, camera inputs, and external SiriusXM tuner requirements for their specific vehicle prior to installation.
+                <!-- 2. Independent Informational Resource -->
+                <article>
+                    <h2 class="font-display font-extrabold text-navy text-2xl sm:text-[2rem] tracking-[-0.025em] leading-tight mb-4">
+                        2. Independent Informational Resource
+                    </h2>
+                    <p class="text-[15.5px] sm:text-base text-bodyText leading-[1.75]">
+                        SRSatellite Radio Guide functions strictly as an independent third-party guide providing informational content, setup insights, and general references about satellite radio products. We do not process official payments, sell authorized subscription packages, or handle official account management on behalf of any satellite radio provider.
                     </p>
                 </article>
 
-                <article class="ishra-card p-6 sm:p-8 shadow-xs space-y-3">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-brandBlue-600">04 &bull; CHECKOUT &amp; DELIVERY</p>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-navy-950">Cash on Delivery (COD) Order Terms</h2>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Where Cash on Delivery (COD) is available, payment terms, order confirmation details, and final totals are presented and verified during checkout and order confirmation.
-                    </p>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Accurate recipient names, active phone numbers, and complete delivery addresses are required for courier dispatch. Orders may be subject to verification calls, serviceable PIN/ZIP coverage, and refusal or delay policies.
-                    </p>
-                </article>
-            </div>
-
-            <!-- Row 3: External Links & Limitation of Liability -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-                <article class="ishra-card p-6 sm:p-8 shadow-xs space-y-3">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-brandBlue-600">05 &bull; THIRD-PARTY RESOURCES</p>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-navy-950">External Links &amp; Official Guides</h2>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Pages across Ishra may link to external websites, maps, or official support portals for convenience. We do not control the availability, security policies, or content accuracy of external sites.
+                <!-- 3. No Official Affiliation with SiriusXM -->
+                <article>
+                    <h2 class="font-display font-extrabold text-navy text-2xl sm:text-[2rem] tracking-[-0.025em] leading-tight mb-4">
+                        3. No Official Affiliation with SiriusXM
+                    </h2>
+                    <p class="text-[15.5px] sm:text-base text-bodyText leading-[1.75]">
+                        We have no direct association, partnership, official agency, authorization, or endorsement from Sirius XM Holdings Inc. or any of its subsidiaries. Any mention of SiriusXM or related services on this platform is solely for descriptive, comparative, and educational purposes.
                     </p>
                 </article>
 
-                <article class="ishra-card p-6 sm:p-8 shadow-xs space-y-3">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-brandBlue-600">06 &bull; LIABILITY BOUNDARIES</p>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-navy-950">Limitation of Liability</h2>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        All informational guides are provided on an “as is” and “as available” basis without warranties of completeness or uninterrupted accuracy. To the fullest extent permitted by law, Ishra is not liable for indirect, incidental, or consequential damages arising from reliance on third-party plan snapshots, installation choices, or carrier delays.
+                <!-- 4. Trademark & Intellectual Property Notice -->
+                <article>
+                    <h2 class="font-display font-extrabold text-navy text-2xl sm:text-[2rem] tracking-[-0.025em] leading-tight mb-4">
+                        4. Trademark &amp; Intellectual Property Notice
+                    </h2>
+                    <p class="text-[15.5px] sm:text-base text-bodyText leading-[1.75]">
+                        "SiriusXM", the SiriusXM logo, and all associated names, logos, product marks, and trade names are registered trademarks of Sirius XM Holdings Inc. Their use on this website does not imply endorsement or sponsorship by the trademark owner. All other product names, logos, and brands featured on this site are the property of their respective trademark holders.
                     </p>
                 </article>
-            </div>
-        </section>
 
-        <!-- 4. STORE CONTACT & OFFICIAL SUPPORT SUMMARY BLOCK -->
-        <section id="official-support" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
-            <div class="ishra-card p-6 sm:p-8 shadow-xs">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
-                    <div>
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-brandBlue-600 mb-1">
-                            SUPPORT &amp; CONTACT DIRECTORY
-                        </p>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-950">
-                            Store Inquiries &amp; Official Listener Care
-                        </h2>
-                    </div>
-                    <p class="text-xs text-slate-500">
-                        Ishra cannot access SiriusXM accounts, modify subscriptions, or process subscription billing.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <!-- Phone (Official SiriusXM Listener Care note) -->
-                    <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 flex flex-col justify-between gap-3">
-                        <div>
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                                Official SiriusXM Listener Care
-                            </span>
-                            <span id="contactPhone" class="block text-base sm:text-lg font-extrabold text-navy-950 mt-1">
-                                1-800-689-6881
-                            </span>
-                            <span class="block text-[11px] text-slate-600 mt-0.5">
-                                For official account &amp; subscription support
-                            </span>
-                        </div>
-                        <button
-                            type="button"
-                            data-copy-target="contactPhone"
-                            class="copy-btn no-print self-start px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-navy-950 transition-colors"
-                        >
-                            Copy Phone
-                        </button>
-                    </div>
-
-                    <!-- Store Email -->
-                    <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 flex flex-col justify-between gap-3">
-                        <div>
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                                Store Support Email
-                            </span>
-                            <span id="contactEmail" class="block text-sm sm:text-base font-bold text-navy-950 mt-1 break-all">
-                                ishraxmservice@gmail.com
-                            </span>
-                            <span class="block text-[11px] text-slate-600 mt-0.5">
-                                For refurbished stereo &amp; order inquiries
-                            </span>
-                        </div>
-                        <button
-                            type="button"
-                            data-copy-target="contactEmail"
-                            class="copy-btn no-print self-start px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-navy-950 transition-colors"
-                        >
-                            Copy Email
-                        </button>
-                    </div>
-
-                    <!-- Store Address -->
-                    <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 flex flex-col justify-between gap-3">
-                        <div>
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                                Reference Address
-                            </span>
-                            <span id="contactAddress" class="block text-xs sm:text-sm font-semibold text-navy-950 mt-1 leading-snug">
-                                H No 32/318, Block 32, Chilla Saroda Khadar, East Delhi, Delhi-910011
-                            </span>
-                        </div>
-                        <button
-                            type="button"
-                            data-copy-target="contactAddress"
-                            class="copy-btn no-print self-start px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-navy-950 transition-colors"
-                        >
-                            Copy Address
-                        </button>
-                    </div>
-                </div>
             </div>
         </section>
 
     </main>
 
-    <!-- Toast Notification -->
-    <div
-        id="disclaimerToast"
-        class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden rounded-full bg-navy-950 text-white text-xs font-semibold px-4 py-2.5 shadow-xl border border-slate-700"
-        role="status"
-        aria-live="polite"
-    ></div>
-
-    <!-- ==================== SELF-CONTAINED UTILITY SCRIPT ==================== -->
-    <script>
-        (function () {
-            const toastEl = document.getElementById('disclaimerToast');
-            let toastTimer = null;
-
-            function showToast(message) {
-                toastEl.textContent = message;
-                toastEl.classList.remove('hidden');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toastEl.classList.add('hidden');
-                }, 2200);
-            }
-
-            function copyText(text, label) {
-                const onSuccess = () => showToast(`Copied ${label}`);
-                try {
-                    const helper = document.createElement('textarea');
-                    helper.value = text;
-                    helper.setAttribute('readonly', '');
-                    helper.style.position = 'absolute';
-                    helper.style.left = '-9999px';
-                    document.body.appendChild(helper);
-                    helper.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(helper);
-                    onSuccess();
-                } catch (err) {
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
-                            showToast('Unable to copy in this browser');
-                        });
-                    }
-                }
-            }
-
-            document.querySelectorAll('.copy-btn').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const targetId = btn.getAttribute('data-copy-target');
-                    const source = document.getElementById(targetId);
-                    if (!source) return;
-                    const original = btn.textContent;
-                    copyText(source.textContent.trim(), original.replace(/^Copy\s*/i, '') || 'text');
-                    btn.textContent = 'Copied';
-                    setTimeout(() => {
-                        btn.textContent = original;
-                    }, 1600);
-                });
-            });
-
-            document.getElementById('copySummaryBtn').addEventListener('click', () => {
-                const summary = document.getElementById('disclaimerSummaryText').textContent.trim();
-                copyText(summary, 'disclaimer summary');
-            });
-
-            document.getElementById('printPageBtn').addEventListener('click', () => {
-                window.print();
-            });
-        })();
-    </script>
 </body>
 </html>
-
-
 
 
 
@@ -573,7 +300,7 @@
                 <div class="lg:col-span-3">
                     <h4 class="text-sm font-semibold text-white mb-4">Information</h4>
                     <ul class="space-y-2.5 text-sm text-slate-400">
-                        <li><a href="how-it-work.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
                         <li><a href="guides.html" class="hover:text-white transition-colors">Guides</a></li>
                         <li><a href="blog.html " class="hover:text-white transition-colors">Blog</a></li>
                         <li><a href="contact.html" class="hover:text-white transition-colors">Contact Us</a></li>
